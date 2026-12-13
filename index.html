@@ -215,38 +215,40 @@
       border: 1.5px solid rgba(225, 29, 72, 0.36);
     }
 
-    /* Snow Cap on top edge of key winter buttons */
+    /* 3D Sculpted Snow Cap on top edge of key winter buttons */
     .btn-snow {
-      margin-top: 6px;
+      margin-top: 7px;
       overflow: visible;
     }
     .btn-snow::before {
       content: "";
       position: absolute;
-      left: 8px; right: 8px; top: -6px; height: 12px;
+      left: 6px; right: 6px; top: -7px; height: 14px;
       pointer-events: none;
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      filter: drop-shadow(0 2px 3px var(--snow-cap-shadow));
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 14' preserveAspectRatio='none'%3E%3Cpath d='M2,9 C14,2 34,1 54,5 C74,9 96,1 124,4 C150,7 176,1 206,5 C234,9 260,1 286,4 C302,6 314,5 318,9 C319,12 310,12 302,10 C288,7 278,13 268,11 C254,8 238,10 226,12 C214,13 202,8 186,10 C172,12 158,8 144,11 C130,13 116,8 100,10 C84,12 68,7 52,11 C36,13 22,8 10,11 C4,12 1,11 2,9 Z' fill='%23ffffff' fill-opacity='0.96'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 2px 4px var(--snow-cap-shadow));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='72%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,10 C15,2 34,1 55,6 C76,10 98,1 126,5 C152,8 178,1 208,5 C236,10 262,1 288,5 C304,7 315,6 318,10 C319,13 310,14 302,11 C288,8 278,14 266,12 C252,9 238,11 226,13 C213,15 201,9 185,11 C170,13 156,9 142,12 C128,15 114,9 98,11 C82,14 66,8 50,12 C34,15 20,9 10,12 C4,14 1,12 2,10 Z' fill='url(%23sc)' stroke='%23e0f2fe' stroke-width='0.6'/%3E%3C/svg%3E");
     }
 
-    /* Translucent Crystal Icicles dripping underneath key winter buttons */
+    /* Glistening Translucent Crystal Icicles dripping underneath key winter buttons */
     .btn-icicle {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       overflow: visible;
     }
     .btn-icicle::after {
       content: "";
       position: absolute;
-      left: 12px; right: 12px; bottom: -11px; height: 12px;
+      left: 10px; right: 10px; bottom: -13px; height: 14px;
       pointer-events: none;
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='ice' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.52'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L300,0 L300,1 C292,1 288,8 286,10 C284,8 281,1 272,1 C264,1 261,6 259,7 C257,6 254,1 240,1 C231,1 227,11 225,13 C223,11 219,1 208,1 C198,1 195,7 193,8 C191,7 188,1 170,1 C162,1 159,10 157,12 C155,10 151,1 140,1 C128,1 124,6 122,7 C120,6 117,1 98,1 C90,1 86,11 84,13 C82,11 78,1 66,1 C56,1 53,7 51,8 C49,7 46,1 32,1 C24,1 20,9 18,11 C16,9 12,1 0,1 Z' fill='url(%23ice)'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 2px 3px rgba(14, 165, 233, 0.25));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='ice' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='45%25' stop-color='%23bae6fd' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0.48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L300,0 L300,1.2 C292,1.2 288,9.5 286,11.5 C284,9.5 280,1.2 271,1.2 C263,1.2 260,7 258,8.5 C256,7 253,1.2 239,1.2 C230,1.2 226,13 224,15 C222,13 218,1.2 206,1.2 C196,1.2 193,8 191,9.5 C189,8 186,1.2 169,1.2 C161,1.2 158,11.5 156,13.8 C154,11.5 150,1.2 138,1.2 C127,1.2 123,7 121,8.4 C119,7 116,1.2 98,1.2 C90,1.2 86,12.5 84,14.8 C82,12.5 78,1.2 66,1.2 C56,1.2 53,8 51,9.5 C49,8 46,1.2 32,1.2 C24,1.2 20,10.5 18,12.5 C16,10.5 12,1.2 0,1.2 Z' fill='url(%23ice)'/%3E%3C/svg%3E");
     }
     html:not(.dark) .btn-icicle::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='iceL' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.96'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9' stop-opacity='0.58'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L300,0 L300,1 C292,1 288,8 286,10 C284,8 281,1 272,1 C264,1 261,6 259,7 C257,6 254,1 240,1 C231,1 227,11 225,13 C223,11 219,1 208,1 C198,1 195,7 193,8 C191,7 188,1 170,1 C162,1 159,10 157,12 C155,10 151,1 140,1 C128,1 124,6 122,7 C120,6 117,1 98,1 C90,1 86,11 84,13 C82,11 78,1 66,1 C56,1 53,7 51,8 C49,7 46,1 32,1 C24,1 20,9 18,11 C16,9 12,1 0,1 Z' fill='url(%23iceL)'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 2px 3px rgba(2, 132, 199, 0.24));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='iceL' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe' stop-opacity='0.98'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%230284c7' stop-opacity='0.58'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L300,0 L300,1.2 C292,1.2 288,9.5 286,11.5 C284,9.5 280,1.2 271,1.2 C263,1.2 260,7 258,8.5 C256,7 253,1.2 239,1.2 C230,1.2 226,13 224,15 C222,13 218,1.2 206,1.2 C196,1.2 193,8 191,9.5 C189,8 186,1.2 169,1.2 C161,1.2 158,11.5 156,13.8 C154,11.5 150,1.2 138,1.2 C127,1.2 123,7 121,8.4 C119,7 116,1.2 98,1.2 C90,1.2 86,12.5 84,14.8 C82,12.5 78,1.2 66,1.2 C56,1.2 53,8 51,9.5 C49,8 46,1.2 32,1.2 C24,1.2 20,10.5 18,12.5 C16,10.5 12,1.2 0,1.2 Z' fill='url(%23iceL)'/%3E%3C/svg%3E");
     }
 
     /* Active Deposit Live Banner */
@@ -649,26 +651,43 @@
     .st-pill.wait { background: var(--amber-soft); color: var(--gold); }
     .st-pill.err { background: var(--red-soft); color: var(--red); }
 
-    /* ==================== BOTTOM NAVIGATION (4 CLEAN TABS) ==================== */
+    /* ==================== BOTTOM NAVIGATION + LIVE SNOWDRIFT ON TOP ==================== */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: var(--nav-bg);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-top: 1px solid var(--border);
-      padding: 7px 10px max(14px, calc(env(safe-area-inset-bottom) + 6px));
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border-top: 1px solid rgba(186, 230, 253, 0.30);
+      box-shadow: 0 -8px 26px rgba(2, 10, 26, 0.22);
+      padding: 8px 10px max(14px, calc(env(safe-area-inset-bottom) + 6px));
+      overflow: visible;
     }
-    .bottom-nav-inner { max-width: 500px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    html:not(.dark) .bottom-nav {
+      border-top-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 -6px 22px rgba(14, 74, 130, 0.10);
+    }
+    #nav-snow-drift {
+      position: absolute;
+      left: 0; right: 0; top: -22px;
+      width: 100%; height: 24px;
+      pointer-events: none;
+      z-index: 45;
+      display: block;
+    }
+    .bottom-nav-inner { max-width: 500px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; position: relative; z-index: 2; }
     .nav-btn {
+      position: relative;
       border: 1px solid transparent; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       padding: 6px 2px; border-radius: 14px; cursor: pointer; font-size: 11px; font-weight: 700;
       transition: all 0.16s ease;
     }
+    .nav-btn:active { transform: scale(0.94); }
     .nav-btn.active {
       color: var(--accent);
-      background: var(--accent-soft);
+      background: linear-gradient(160deg, var(--accent-soft), rgba(186, 230, 253, 0.08));
       border-color: var(--border-strong);
+      box-shadow: 0 4px 12px -4px rgba(56, 189, 248, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     /* ==================== TOAST ==================== */
@@ -1259,8 +1278,9 @@
     </section>
   </main>
 
-  <!-- Bottom Navigation (4 Clean Tabs) -->
-  <nav class="bottom-nav">
+  <!-- Bottom Navigation (4 Clean Tabs + Live Accumulating Snowdrift on top) -->
+  <nav id="bottom-nav-bar" class="bottom-nav">
+    <canvas id="nav-snow-drift" aria-hidden="true"></canvas>
     <div class="bottom-nav-inner">
       <button id="nav-shop" class="nav-btn active" onclick="switchNav('shop')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -1472,39 +1492,82 @@
       showToast(isDark ? 'Tungi qishki rejim ❄️🌙' : 'Kunduzgi qishki rejim ❄️☀️');
     }
 
-    /* ==================== 60FPS ALWAYS-ON WINTER SNOWFALL ==================== */
+    /* ==================== 60FPS ALWAYS-ON WINTER SNOWFALL + LIVE NAV SNOWDRIFT ==================== */
     function initSnowfall() {
       const canvas = document.getElementById('snow-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return;
 
+      const driftCanvas = document.getElementById('nav-snow-drift');
+      const dCtx = driftCanvas ? driftCanvas.getContext('2d', { alpha: true }) : null;
+      const navBar = document.getElementById('bottom-nav-bar');
+
       let w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const driftH = 24;
+      const COLS = 48;
+      const heights = new Float32Array(COLS);
+      const baseWave = new Float32Array(COLS);
+      const MAX_SNOW = 16.5;
+      const puffs = [];
+      const glints = [];
+
+      function seedDrift() {
+        for (let i = 0; i < COLS; i++) {
+          const u = i / (COLS - 1);
+          // Natural gentle rolling snowbank across the 4 bottom tabs
+          const base = 5.4 + Math.sin(u * Math.PI * 3.2 + 0.4) * 2.1 + Math.cos(u * Math.PI * 6.5) * 1.1;
+          baseWave[i] = base;
+          heights[i] = base;
+        }
+        glints.length = 0;
+        for (let i = 0; i < 14; i++) {
+          glints.push({ u: Math.random(), ph: Math.random() * Math.PI * 2, spd: 1.4 + Math.random() * 1.8 });
+        }
+      }
+      seedDrift();
+
+      let navTopY = h - 72;
+      function measureNav() {
+        if (navBar) {
+          const r = navBar.getBoundingClientRect();
+          if (r && r.top > 0) navTopY = r.top;
+        } else {
+          navTopY = h - 72;
+        }
+      }
+
       function resize() {
         w = window.innerWidth; h = window.innerHeight;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (driftCanvas && dCtx) {
+          driftCanvas.width = Math.round(w * dpr);
+          driftCanvas.height = Math.round(driftH * dpr);
+          dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        measureNav();
       }
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const count = w < 480 ? 34 : 46;
+      const count = w < 480 ? 40 : 54;
       const flakes = [];
       function mk(randY) {
         const d = Math.random();
-        const crystal = d > 0.76 && Math.random() < 0.55;
+        const crystal = d > 0.74 && Math.random() < 0.52;
         return {
           x: Math.random() * w,
-          y: randY ? Math.random() * h : -14 - Math.random() * 40,
-          r: crystal ? (2.6 + Math.random() * 2.0) : (1.1 + d * 2.3),
-          vy: 16 + d * 32 + Math.random() * 8,
+          y: randY ? Math.random() * (h - 60) : -14 - Math.random() * 38,
+          r: crystal ? (2.6 + Math.random() * 2.0) : (1.15 + d * 2.35),
+          vy: 18 + d * 34 + Math.random() * 8,
           vx: (Math.random() - 0.5) * 9,
           amp: 10 + Math.random() * 16,
           spd: 0.6 + Math.random() * 1.1,
           ph: Math.random() * Math.PI * 2,
-          a: 0.24 + d * 0.44,
+          a: 0.26 + d * 0.46,
           rot: Math.random() * Math.PI * 2,
           rs: (Math.random() - 0.5) * 0.7,
           crystal,
@@ -1512,6 +1575,140 @@
         };
       }
       for (let i = 0; i < count; i++) flakes.push(mk(true));
+
+      function depositSnowAt(x, r) {
+        const col = Math.max(0, Math.min(COLS - 1, Math.round((x / Math.max(1, w)) * (COLS - 1))));
+        const gain = 0.22 + r * 0.11;
+        const kernel = [0.22, 0.62, 1.0, 0.62, 0.22];
+        for (let k = -2; k <= 2; k++) {
+          const idx = col + k;
+          if (idx < 0 || idx >= COLS) continue;
+          const room = Math.max(0, (MAX_SNOW - heights[idx]) / MAX_SNOW);
+          heights[idx] = Math.min(MAX_SNOW, heights[idx] + gain * kernel[k + 2] * (0.25 + 0.75 * room));
+        }
+        // Subtle landing snow-puff sparkle right on top of the nav drift
+        const landH = heights[col];
+        for (let p = 0; p < 2; p++) {
+          if (puffs.length < 36) {
+            puffs.push({
+              x: x + (Math.random() - 0.5) * 6,
+              y: driftH - 2 - landH,
+              vx: (Math.random() - 0.5) * 18,
+              vy: -10 - Math.random() * 14,
+              r: 1.0 + Math.random() * 1.3,
+              life: 0.38,
+              maxLife: 0.38
+            });
+          }
+        }
+      }
+
+      function relaxDrift(dt) {
+        // Gentle lateral smoothing + subtle natural snow settling so the drift stays plush and never freezes flat
+        for (let i = 1; i < COLS - 1; i++) {
+          heights[i] = heights[i] * 0.968 + (heights[i - 1] + heights[i + 1]) * 0.016;
+          if (heights[i] > baseWave[i] + 5.5) {
+            heights[i] -= dt * 0.055;
+          }
+        }
+        heights[0] = heights[0] * 0.95 + heights[1] * 0.05;
+        heights[COLS - 1] = heights[COLS - 1] * 0.95 + heights[COLS - 2] * 0.05;
+      }
+
+      function drawNavSnowDrift(darkNow, t, dt) {
+        if (!dCtx) return;
+        dCtx.clearRect(0, 0, w, driftH);
+        const stepX = w / (COLS - 1);
+        const baseY = driftH;
+
+        // 1. Back soft arctic ridge for 3D depth
+        dCtx.beginPath();
+        dCtx.moveTo(0, baseY);
+        for (let i = 0; i < COLS; i++) {
+          const x = i * stepX;
+          const y = baseY - Math.min(MAX_SNOW + 2, heights[i] * 0.92 + 1.8 + Math.sin(i * 0.65) * 1.1);
+          if (i === 0) dCtx.lineTo(x, y);
+          else {
+            const px = (i - 1) * stepX;
+            const py = baseY - Math.min(MAX_SNOW + 2, heights[i - 1] * 0.92 + 1.8 + Math.sin((i - 1) * 0.65) * 1.1);
+            dCtx.quadraticCurveTo(px, py, (px + x) * 0.5, (py + y) * 0.5);
+          }
+        }
+        dCtx.lineTo(w, baseY);
+        dCtx.closePath();
+        dCtx.fillStyle = darkNow ? 'rgba(186, 230, 253, 0.34)' : 'rgba(125, 211, 252, 0.44)';
+        dCtx.fill();
+
+        // 2. Main foreground sculpted snowbank
+        dCtx.beginPath();
+        dCtx.moveTo(0, baseY);
+        let prevX = 0, prevY = baseY - heights[0];
+        dCtx.lineTo(prevX, prevY);
+        for (let i = 1; i < COLS; i++) {
+          const x = i * stepX;
+          const y = baseY - heights[i];
+          const mx = (prevX + x) * 0.5;
+          const my = (prevY + y) * 0.5;
+          dCtx.quadraticCurveTo(prevX, prevY, mx, my);
+          prevX = x; prevY = y;
+        }
+        dCtx.lineTo(w, prevY);
+        dCtx.lineTo(w, baseY);
+        dCtx.closePath();
+
+        const grad = dCtx.createLinearGradient(0, baseY - MAX_SNOW, 0, baseY);
+        if (darkNow) {
+          grad.addColorStop(0, '#FFFFFF');
+          grad.addColorStop(0.55, '#EDF7FF');
+          grad.addColorStop(1, '#BAE6FD');
+        } else {
+          grad.addColorStop(0, '#FFFFFF');
+          grad.addColorStop(0.62, '#F4FAFF');
+          grad.addColorStop(1, '#D2EBFC');
+        }
+        dCtx.save();
+        dCtx.shadowColor = darkNow ? 'rgba(56, 189, 248, 0.32)' : 'rgba(14, 74, 130, 0.16)';
+        dCtx.shadowBlur = darkNow ? 8 : 5;
+        dCtx.shadowOffsetY = -1;
+        dCtx.fillStyle = grad;
+        dCtx.fill();
+        dCtx.restore();
+
+        // Crisp top snow crest edge
+        dCtx.strokeStyle = darkNow ? 'rgba(255, 255, 255, 0.92)' : 'rgba(56, 189, 248, 0.36)';
+        dCtx.lineWidth = darkNow ? 1.1 : 1.0;
+        dCtx.stroke();
+
+        // 3. Subtle shimmering ice glints on the piled snow
+        for (let i = 0; i < glints.length; i++) {
+          const g = glints[i];
+          const alpha = 0.25 + 0.55 * Math.max(0, Math.sin(t * g.spd + g.ph));
+          const col = Math.min(COLS - 1, Math.floor(g.u * (COLS - 1)));
+          const gx = g.u * w;
+          const gy = baseY - Math.max(2.5, heights[col] * 0.52);
+          dCtx.beginPath();
+          dCtx.arc(gx, gy, 1.05, 0, Math.PI * 2);
+          dCtx.fillStyle = darkNow
+            ? `rgba(255, 255, 255, ${alpha.toFixed(2)})`
+            : `rgba(14, 165, 233, ${(alpha * 0.55).toFixed(2)})`;
+          dCtx.fill();
+        }
+
+        // 4. Micro snow landing puffs
+        for (let i = puffs.length - 1; i >= 0; i--) {
+          const p = puffs[i];
+          p.life -= dt;
+          if (p.life <= 0) { puffs.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 32 * dt;
+          const a = (p.life / p.maxLife) * 0.85;
+          dCtx.beginPath();
+          dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          dCtx.fillStyle = darkNow ? `rgba(255,255,255,${a.toFixed(2)})` : `rgba(56,189,248,${(a * 0.8).toFixed(2)})`;
+          dCtx.fill();
+        }
+      }
 
       function drawCrystal(x, y, r, rot, col, a) {
         ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
@@ -1525,23 +1722,36 @@
         ctx.stroke(); ctx.restore();
       }
 
-      let last = performance.now(), raf = null;
+      let last = performance.now(), raf = null, frameIdx = 0;
       function frame(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
         last = now;
+        frameIdx++;
+        if (frameIdx % 45 === 0) measureNav();
+
         ctx.clearRect(0, 0, w, h);
         const darkNow = document.documentElement.classList.contains('dark');
         const t = now * 0.001;
+
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
           if (!reduced) {
             f.y += f.vy * dt;
             f.x += (f.vx + Math.sin(t * f.spd + f.ph) * f.amp) * dt;
             f.rot += f.rs * dt;
-            if (f.y > h + 16) { flakes[i] = mk(false); continue; }
+
+            // Check landing directly onto the bottom-nav snowbank!
+            const col = Math.max(0, Math.min(COLS - 1, Math.round((f.x / Math.max(1, w)) * (COLS - 1))));
+            const surfaceY = splashDone ? (navTopY - heights[col] + 2) : (h + 16);
+            if (f.y >= surfaceY) {
+              if (splashDone) depositSnowAt(f.x, f.r);
+              flakes[i] = mk(false);
+              continue;
+            }
             if (f.x < -16) f.x = w + 14;
             else if (f.x > w + 16) f.x = -14;
           }
+
           if (f.crystal) {
             drawCrystal(f.x, f.y, f.r, f.rot, darkNow ? (f.t ? '#E0F2FE' : '#FFFFFF') : (f.t ? '#0284C7' : '#38BDF8'), darkNow ? f.a * 0.92 : f.a * 0.85);
           } else if (darkNow) {
@@ -1556,6 +1766,10 @@
             ctx.fill();
           }
         }
+
+        if (!reduced && frameIdx % 3 === 0) relaxDrift(dt);
+        drawNavSnowDrift(darkNow, t, dt);
+
         if (!reduced && !document.hidden) raf = requestAnimationFrame(frame);
       }
       document.addEventListener('visibilitychange', () => {
