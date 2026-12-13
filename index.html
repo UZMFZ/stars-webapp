@@ -288,27 +288,215 @@
       display: none !important;
     }
 
-    @keyframes splashAutoDismiss {
-      0%, 65% { opacity: 1; }
+    /* ==================== SAHIY STARS — 3.0s GOLD ECLIPSE 3D COIN SPLASH ==================== */
+    #splash-screen {
+      background: radial-gradient(circle at 50% 44%, #0f1b30 0%, #070c16 58%, #04070e 100%);
+      transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+                  filter 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity, transform, filter;
+      animation: sahiySplashFailsafe 3.6s ease-out forwards;
+    }
+    #splash-screen.sahiy-exit {
+      opacity: 0 !important;
+      transform: scale(1.06);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    @keyframes sahiySplashFailsafe {
+      0%, 88% { opacity: 1; visibility: visible; }
       100% { opacity: 0; pointer-events: none; visibility: hidden; }
     }
-    #splash-screen {
-      animation: splashAutoDismiss 0.65s ease-out forwards;
+    .sahiy-aura {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(245, 197, 86, 0.14) 38%, rgba(6, 10, 18, 0) 70%);
+      filter: blur(22px);
+      opacity: 0;
+      transform: scale(0.55);
+      animation: sahiyAuraBreath 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+      pointer-events: none;
+    }
+    @keyframes sahiyAuraBreath {
+      0% { opacity: 0; transform: scale(0.55); }
+      40% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 0.72; transform: scale(0.96); }
+    }
+    .sahiy-horizon {
+      position: absolute;
+      width: 220px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.75) 28%, rgba(251, 211, 109, 0.95) 50%, rgba(56, 189, 248, 0.75) 72%, transparent 100%);
+      opacity: 0;
+      transform: scaleX(0);
+      animation: sahiyHorizonFlash 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+      pointer-events: none;
+    }
+    @keyframes sahiyHorizonFlash {
+      0% { opacity: 0; transform: scaleX(0); }
+      35% { opacity: 0.95; transform: scaleX(1.1); }
+      100% { opacity: 0; transform: scaleX(1.45); }
+    }
+    .sahiy-coin-stage {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+    .sahiy-orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      animation: sahiyOrbitIn 0.7s ease-out 0.35s forwards;
+    }
+    @keyframes sahiyOrbitIn {
+      from { opacity: 0; transform: scale(0.86); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .sahiy-arc-gold {
+      transform-origin: 76px 76px;
+      animation: sahiySpinCW 5.2s linear infinite;
+    }
+    .sahiy-arc-cyan {
+      transform-origin: 76px 76px;
+      animation: sahiySpinCCW 4.0s linear infinite;
+    }
+    @keyframes sahiySpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sahiySpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .sahiy-coin {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(145deg, rgba(251, 211, 109, 0.92), rgba(56, 189, 248, 0.55) 55%, rgba(217, 154, 38, 0.85));
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.22), 0 0 18px rgba(245, 197, 86, 0.2);
+      overflow: hidden;
+      opacity: 0;
+      transform: rotateY(-34deg) rotateX(10deg) scale(0.76);
+      animation: sahiyCoinTurn 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes sahiyCoinTurn {
+      0% { opacity: 0; transform: rotateY(-34deg) rotateX(10deg) scale(0.76); }
+      100% { opacity: 1; transform: rotateY(0deg) rotateX(0deg) scale(1); }
+    }
+    .sahiy-coin-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .sahiy-coin::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(115deg, transparent 36%, rgba(255, 250, 230, 0.52) 49%, transparent 62%);
+      transform: translateX(-140%) rotate(8deg);
+      animation: sahiyGlint 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.95s forwards;
+      pointer-events: none;
+    }
+    @keyframes sahiyGlint {
+      0% { transform: translateX(-140%) rotate(8deg); }
+      100% { transform: translateX(150%) rotate(8deg); }
+    }
+    .sahiy-title-mask {
+      overflow: hidden;
+      padding: 2px 6px;
+      margin-top: 22px;
+    }
+    .sahiy-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      padding-left: 0.18em;
+      background: linear-gradient(180deg, #ffffff 15%, #f5d483 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(105%);
+      animation: sahiyTitleRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.68s forwards;
+      will-change: transform, opacity, letter-spacing;
+    }
+    @keyframes sahiyTitleRise {
+      0% { opacity: 0; transform: translateY(105%); letter-spacing: 0.36em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.18em; }
+    }
+    .sahiy-divider {
+      width: 42px;
+      height: 1.5px;
+      margin: 12px auto 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(245, 200, 92, 0.9), rgba(56, 189, 248, 0.8), transparent);
+      opacity: 0;
+      transform: scaleX(0);
+      animation: sahiyDividerIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+    }
+    @keyframes sahiyDividerIn {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+    .sahiy-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: rgba(186, 210, 236, 0.72);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: sahiySubFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.18s forwards;
+    }
+    @keyframes sahiySubFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body class="min-h-screen pb-28">
 
-  <!-- ==================== KUTIB OLISH VA BRENDLI YUKLANISH EKRANI (WELCOME SPLASH) ==================== -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[#0E1621] transition-opacity duration-300 select-none overflow-hidden" onclick="this.style.display='none'; skipSplashScreen()">
-    <div class="flex flex-col items-center text-center space-y-4">
-      <div class="w-20 h-20 rounded-2xl p-[1px] bg-amber-500/20 border border-white/10 shadow-xl overflow-hidden">
-        <img src="logo.jpg?v=2" alt="SAHIY STARS" class="w-full h-full object-cover rounded-2xl" onerror="this.onerror=null; this.src='logo.jpg?v=2';">
+  <!-- ==================== SAHIY STARS — 3.0s GOLD ECLIPSE WELCOME SPLASH ==================== -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 select-none overflow-hidden" onclick="skipSplashScreen()">
+    <div class="sahiy-aura"></div>
+    <div class="sahiy-horizon"></div>
+    <div class="relative flex flex-col items-center text-center">
+      <div class="sahiy-coin-stage">
+        <svg class="sahiy-orbit-svg" viewBox="0 0 152 152" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sahiyGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBD36D" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#FBD36D" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sahiyCyanGrad" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle class="sahiy-arc-gold" cx="76" cy="76" r="71" stroke="url(#sahiyGoldGrad)" stroke-width="1.35" stroke-dasharray="155 295" stroke-linecap="round"/>
+          <circle class="sahiy-arc-cyan" cx="76" cy="76" r="64" stroke="url(#sahiyCyanGrad)" stroke-width="1.2" stroke-dasharray="115 290" stroke-linecap="round"/>
+        </svg>
+        <div class="sahiy-coin">
+          <img src="logo.jpg?v=2" alt="SAHIY STARS" class="sahiy-coin-img" onerror="this.onerror=null; this.src='logo.jpg?v=2';">
+        </div>
       </div>
-      <div>
-        <h1 class="text-xl font-bold text-white tracking-wide">SAHIY STARS</h1>
-        <p class="text-xs text-gray-400 mt-1">Telegram Stars & Premium</p>
+      <div class="sahiy-title-mask">
+        <h1 class="sahiy-title">SAHIY STARS</h1>
       </div>
+      <div class="sahiy-divider"></div>
+      <p class="sahiy-sub">STARS &middot; PREMIUM &middot; GIFT</p>
       <!-- Hidden technical holders to prevent any JS ReferenceErrors -->
       <div id="splash-greeting-name" class="hidden"></div>
       <div id="splash-status-text" class="hidden"></div>
@@ -3865,9 +4053,10 @@
       if (gName && userState.firstName) {
         gName.innerText = `Assalomu alaykum, ${userState.firstName}!`;
       }
-      setTimeout(() => {
-        finishWelcomeSplash(true);
-      }, 160);
+      // 2.45s ko'rinish + 0.55s yumshoq iris-fade = aniq 3.0 soniya
+      splashInterval = setTimeout(() => {
+        finishWelcomeSplash(false);
+      }, 2450);
     }
 
     function skipSplashScreen() {
@@ -3878,21 +4067,20 @@
     function finishWelcomeSplash(instant = false) {
       if (splashDismissed) return;
       splashDismissed = true;
-      if (splashInterval) clearInterval(splashInterval);
-
-      const pBar = document.getElementById('splash-progress-bar');
-      const pTxt = document.getElementById('splash-percent-txt');
-      const sTxt = document.getElementById('splash-status-text');
-
-      if (pBar) pBar.style.width = '100%';
-      if (pTxt) pTxt.innerText = '100%';
-      if (sTxt) sTxt.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Xush kelibsiz! ✨</span>`;
+      if (splashInterval) {
+        clearTimeout(splashInterval);
+        splashInterval = null;
+      }
 
       const splash = document.getElementById('splash-screen');
       if (splash) {
-        splash.style.transition = 'opacity 0.2s ease-out';
-        splash.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => splash.remove(), 250);
+        if (instant) {
+          splash.style.transition = 'opacity 0.25s ease-out, transform 0.25s ease-out';
+        }
+        splash.classList.add('sahiy-exit');
+        setTimeout(() => {
+          try { splash.remove(); } catch (e) {}
+        }, instant ? 260 : 580);
       }
     }
 
