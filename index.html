@@ -49,97 +49,321 @@
     }
   </script>
 
+  <!-- Prevent Dark/Light flash before first paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('app_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
-    
+
     ::-webkit-scrollbar { width: 3px; height: 3px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
-    
+    html.dark ::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.28); border-radius: 9999px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: rgba(14, 116, 178, 0.28); border-radius: 9999px; }
+
     body {
       user-select: none;
       -webkit-user-select: none;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     /* ========================================================
-       DARK THEME (Telegram Studio / Minimalist FinTech)
+       WINTER DARK THEME (Arctic Midnight Aurora & Frosted Ice)
        ======================================================== */
     html.dark body {
-      background-color: #0E1621;
-      background-image: none;
-      color: #F4F5F7;
+      background-color: #060D1A;
+      background-image:
+        radial-gradient(ellipse 110% 44% at 50% -10%, rgba(56, 189, 248, 0.17) 0%, rgba(14, 165, 233, 0.05) 42%, transparent 72%),
+        radial-gradient(ellipse 70% 34% at 92% 16%, rgba(186, 230, 253, 0.08) 0%, transparent 58%),
+        radial-gradient(ellipse 65% 30% at 8% 82%, rgba(56, 189, 248, 0.06) 0%, transparent 60%),
+        linear-gradient(180deg, #071326 0%, #0A182D 46%, #060D1A 100%);
+      background-attachment: fixed;
+      color: #F0F7FF;
     }
     html.dark .glass-panel {
-      background: #17212B;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(165deg, rgba(19, 36, 59, 0.84) 0%, rgba(13, 25, 43, 0.86) 100%);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid rgba(186, 230, 253, 0.14);
+      box-shadow:
+        0 8px 24px -6px rgba(2, 8, 22, 0.56),
+        inset 0 1px 0 rgba(224, 242, 254, 0.12);
     }
     html.dark .glass-card {
-      background: #242F3D;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+      background: linear-gradient(165deg, rgba(28, 49, 78, 0.82) 0%, rgba(20, 36, 59, 0.84) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.12);
+      box-shadow:
+        0 3px 10px -2px rgba(2, 8, 22, 0.38),
+        inset 0 1px 0 rgba(224, 242, 254, 0.09);
     }
     html.dark .glass-nav {
-      background: rgba(23, 33, 43, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(14, 27, 47, 0.90) 0%, rgba(9, 19, 35, 0.95) 100%);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(186, 230, 253, 0.18);
+      box-shadow:
+        0 10px 30px -4px rgba(1, 6, 18, 0.65),
+        inset 0 1px 0 rgba(224, 242, 254, 0.16);
     }
     html.dark .glass-input {
-      background: #0E1621;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      background: rgba(7, 15, 29, 0.84);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      color: #F8FAFC;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
     }
     html.dark .glass-input:focus {
-      border-color: #2481CC;
-      box-shadow: 0 0 0 2px rgba(36, 129, 204, 0.25);
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    html.dark header.glass-panel {
+      background: linear-gradient(180deg, rgba(10, 22, 41, 0.90) 0%, rgba(12, 25, 46, 0.84) 100%);
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.16);
+      box-shadow: 0 6px 24px -6px rgba(2, 8, 22, 0.55), inset 0 -1px 0 rgba(125, 211, 252, 0.12);
     }
 
     /* ========================================================
-       LIGHT THEME (Apple / Telegram Clean Light Theme)
+       WINTER LIGHT THEME (Crisp Alpine Morning & Snow-Frost Glass)
        ======================================================== */
     html:not(.dark) body {
-      background-color: #F4F5F7;
-      background-image: none;
-      color: #111827;
+      background-color: #E6F2FC;
+      background-image:
+        radial-gradient(ellipse 115% 42% at 50% -8%, rgba(125, 211, 252, 0.38) 0%, rgba(186, 230, 253, 0.16) 44%, transparent 72%),
+        radial-gradient(ellipse 65% 32% at 12% 20%, rgba(255, 255, 255, 0.78) 0%, transparent 58%),
+        radial-gradient(ellipse 65% 30% at 90% 80%, rgba(147, 197, 253, 0.20) 0%, transparent 60%),
+        linear-gradient(180deg, #DFEEFB 0%, #EDF6FE 48%, #E3F0FB 100%);
+      background-attachment: fixed;
+      color: #0F2238;
     }
     html:not(.dark) .glass-panel {
-      background: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
-      color: #111827;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 250, 255, 0.84) 100%);
+      backdrop-filter: blur(16px) saturate(145%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      border: 1px solid rgba(125, 211, 252, 0.44);
+      box-shadow:
+        0 6px 22px -6px rgba(14, 74, 130, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      color: #0F2238;
     }
     html:not(.dark) .glass-card {
-      background: #F9FAFB;
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-      color: #111827;
+      background: linear-gradient(165deg, rgba(242, 249, 255, 0.94) 0%, rgba(232, 244, 254, 0.90) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      box-shadow:
+        0 2px 10px -3px rgba(14, 74, 130, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: #0F2238;
     }
     html:not(.dark) .glass-nav {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.94) 100%);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(125, 211, 252, 0.50);
+      box-shadow:
+        0 8px 28px -4px rgba(14, 74, 130, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     html:not(.dark) .glass-input {
-      background: #FFFFFF;
-      border: 1px solid #D1D5DB;
-      color: #111827;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(125, 211, 252, 0.62);
+      color: #0F2238;
+      box-shadow: inset 0 1px 2px rgba(14, 74, 130, 0.05);
     }
     html:not(.dark) .glass-input:focus {
-      border-color: #2481CC;
-      box-shadow: 0 0 0 2px rgba(36, 129, 204, 0.20);
+      border-color: #0284C7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    html:not(.dark) header.glass-panel {
+      background: linear-gradient(180deg, rgba(244, 250, 255, 0.94) 0%, rgba(235, 246, 255, 0.88) 100%);
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.50);
+      box-shadow: 0 4px 18px -4px rgba(14, 74, 130, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Light mode typography contrast protection */
+    /* ========================================================
+       WINTER TACTILE BUTTONS & CONTROLS (BOTH DARK & LIGHT)
+       ======================================================== */
+    /* Segmented bar containers (Header, Rating periods, Language) */
+    .winter-seg-bar {
+      background: rgba(6, 14, 28, 0.66);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    html:not(.dark) .winter-seg-bar {
+      background: rgba(217, 237, 254, 0.86) !important;
+      border: 1px solid rgba(125, 211, 252, 0.55) !important;
+      box-shadow: inset 0 1px 2px rgba(14, 74, 130, 0.07);
+    }
+
+    /* Active Header Mode Buttons */
+    .winter-hdr-stars {
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%) !important;
+      color: #0F172A !important;
+      box-shadow: 0 3px 12px -2px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .winter-hdr-premium {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 3px 12px -2px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+    }
+    .winter-hdr-gift {
+      background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 3px 12px -2px rgba(225, 29, 72, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .winter-hdr-inactive {
+      color: #94B0CC;
+    }
+    .winter-hdr-inactive:hover {
+      color: #F0F9FF;
+    }
+    html:not(.dark) .winter-hdr-inactive {
+      color: #335273 !important;
+    }
+    html:not(.dark) .winter-hdr-inactive:hover {
+      color: #0C2340 !important;
+    }
+
+    /* Header Balance Capsule */
+    .winter-bal-pill {
+      background: rgba(7, 17, 34, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 2px 10px -2px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    html:not(.dark) .winter-bal-pill {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border: 1px solid rgba(245, 158, 11, 0.48) !important;
+      box-shadow: 0 2px 10px -2px rgba(180, 83, 9, 0.12), inset 0 1px 0 #FFFFFF;
+    }
+
+    /* Premium Tariff Buy Buttons (1m, 3m, 6m, 12m) */
+    .btn-winter-prem-direct {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      color: #FFFFFF !important;
+      border: 1px solid rgba(224, 242, 254, 0.35);
+      box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+    }
+    .btn-winter-buy {
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.92) 0%, rgba(18, 39, 68, 0.96) 100%);
+      color: #E0F2FE !important;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      box-shadow: 0 4px 14px -4px rgba(2, 12, 28, 0.45), inset 0 1px 0 rgba(224, 242, 254, 0.16);
+    }
+    .btn-winter-buy:hover,
+    .btn-winter-buy:active {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      color: #FFFFFF !important;
+      border-color: rgba(224, 242, 254, 0.45);
+    }
+    html:not(.dark) .btn-winter-buy {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 4px 14px -3px rgba(2, 132, 199, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    /* Recipient / Anonymity Inactive Toggle Buttons */
+    .winter-choice-inactive {
+      background: rgba(9, 20, 38, 0.62);
+      border: 1px solid rgba(186, 230, 253, 0.14);
+      color: #94B0CC;
+    }
+    .winter-choice-inactive:hover {
+      color: #F0F9FF;
+      border-color: rgba(186, 230, 253, 0.28);
+    }
+    html:not(.dark) .winter-choice-inactive {
+      background: rgba(226, 241, 254, 0.78) !important;
+      border: 1px solid rgba(147, 197, 253, 0.48) !important;
+      color: #335273 !important;
+    }
+    html:not(.dark) .winter-choice-inactive:hover {
+      color: #0F2238 !important;
+      background: rgba(212, 234, 254, 0.92) !important;
+    }
+
+    /* Modal Backdrop & Secondary / Close Buttons */
+    .winter-modal-backdrop {
+      background: rgba(4, 11, 24, 0.78) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    html:not(.dark) .winter-modal-backdrop {
+      background: rgba(12, 34, 62, 0.46) !important;
+    }
+    .winter-close-btn {
+      background: rgba(30, 48, 74, 0.85);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      color: #CBD5E1;
+    }
+    .winter-close-btn:hover { color: #FFFFFF; }
+    html:not(.dark) .winter-close-btn {
+      background: rgba(224, 241, 254, 0.95) !important;
+      border: 1px solid rgba(125, 211, 252, 0.55) !important;
+      color: #1E3A5F !important;
+    }
+    .winter-btn-secondary {
+      background: rgba(21, 38, 62, 0.72);
+      border: 1px solid rgba(186, 230, 253, 0.18);
+      color: #CBD5E1;
+    }
+    html:not(.dark) .winter-btn-secondary {
+      background: rgba(226, 241, 254, 0.85) !important;
+      border: 1px solid rgba(125, 211, 252, 0.55) !important;
+      color: #1E3A5F !important;
+    }
+
+    /* Toast Winter Frosted Glass */
+    html.dark #toast {
+      background: rgba(11, 24, 44, 0.94);
+      border-color: rgba(186, 230, 253, 0.24);
+      color: #F0F9FF;
+      box-shadow: 0 12px 30px rgba(2, 8, 22, 0.55);
+    }
+    html:not(.dark) #toast {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(125, 211, 252, 0.65) !important;
+      color: #0F2238 !important;
+      box-shadow: 0 12px 30px rgba(14, 74, 130, 0.16);
+    }
+
+    /* Subtle Frost Sheen on Highlighted Winter Cards */
+    .winter-frost-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .winter-frost-sheen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.10) 0%, transparent 42%);
+      border-radius: inherit;
+    }
+    html:not(.dark) .winter-frost-sheen::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 46%);
+    }
+
+    /* ========================================================
+       LIGHT MODE COMPREHENSIVE CONTRAST & READABILITY PROTECTION
+       ======================================================== */
     html:not(.dark) .glass-panel h1,
     html:not(.dark) .glass-panel h2,
     html:not(.dark) .glass-panel h3,
@@ -148,7 +372,7 @@
     html:not(.dark) .glass-card h2,
     html:not(.dark) .glass-card h3,
     html:not(.dark) .glass-card h4 {
-      color: #111827 !important;
+      color: #0F2238 !important;
     }
     html:not(.dark) [data-i18n^="prem_"],
     html:not(.dark) [data-i18n="telegram_stars"],
@@ -167,119 +391,195 @@
     html:not(.dark) #stat-days-joined,
     html:not(.dark) #stat-total-deposited,
     html:not(.dark) #stat-total-spent,
+    html:not(.dark) #stat-daily-deposited,
+    html:not(.dark) #stat-daily-spent {
+      color: #0F2238 !important;
+    }
+    html:not(.dark) #stat-total-deposited,
     html:not(.dark) #stat-daily-deposited {
-      color: #111827 !important;
+      color: #047857 !important;
+    }
+    html:not(.dark) #stat-total-spent,
+    html:not(.dark) #stat-daily-spent {
+      color: #B45309 !important;
     }
     html:not(.dark) #price-prem-1m,
     html:not(.dark) #price-prem-3m,
     html:not(.dark) #price-prem-6m,
     html:not(.dark) #price-prem-12m {
-      color: #0284C7 !important;
+      color: #0369A1 !important;
     }
     html:not(.dark) .star-preset-card .font-black {
-      color: #111827 !important;
+      color: #0F2238 !important;
     }
     html:not(.dark) [id^="price-"] {
-      color: #D97706 !important;
+      color: #B45309 !important;
     }
     html:not(.dark) #stars-total-cost,
-    html:not(.dark) #header-balance {
-      color: #D97706 !important;
+    html:not(.dark) #header-balance,
+    html:not(.dark) #home-star-rate,
+    html:not(.dark) #home-stars-recipient-badge,
+    html:not(.dark) #podium-1-name,
+    html:not(.dark) #podium-1-sum,
+    html:not(.dark) #podium-2-sum,
+    html:not(.dark) #podium-3-sum {
+      color: #B45309 !important;
     }
     html:not(.dark) #orders-container .text-white,
     html:not(.dark) #ranking-list .text-white,
     html:not(.dark) #podium-2-name,
     html:not(.dark) #podium-3-name,
-    html:not(.dark) #ref-stat-total {
-      color: #111827 !important;
+    html:not(.dark) #ref-stat-total,
+    html:not(.dark) #live-ticker-text {
+      color: #0F2238 !important;
     }
-    html:not(.dark) .glass-panel .text-white:not(.keep-white):not(.bg-gradient-to-tr *):not(#receipt-preview-card *):not(.bg-rose-500):not(.bg-amber-500):not(.bg-sky-500):not(.bg-gray-800):not(.bg-gray-800 *):not([class*="from-rose-"]):not([class*="from-amber-"]):not([class*="from-emerald-"]):not([class*="from-blue-"]):not([class*="bg-blue-"]) {
-      color: #111827 !important;
+    html:not(.dark) .glass-panel .text-white:not(.keep-white):not(.bg-gradient-to-tr *):not(#receipt-preview-card *):not(.bg-rose-500):not(.bg-amber-500):not(.bg-sky-500):not(.btn-winter-buy):not(.btn-winter-prem-direct):not(.winter-hdr-premium):not(.winter-hdr-gift):not(.bg-gray-800):not(.bg-gray-800 *):not([class*="from-rose-"]):not([class*="from-amber-"]):not([class*="from-emerald-"]):not([class*="from-blue-"]):not([class*="bg-blue-"]) {
+      color: #0F2238 !important;
     }
     html:not(.dark) .glass-card.text-white,
     html:not(.dark) .glass-card .text-white {
-      color: #111827 !important;
+      color: #0F2238 !important;
     }
     html:not(.dark) .glass-panel .bg-black\/40 {
-      background-color: #F3F4F6 !important;
-      border-color: #E5E7EB !important;
-      color: #111827 !important;
+      background-color: rgba(226, 241, 254, 0.68) !important;
+      border-color: rgba(125, 211, 252, 0.45) !important;
+      color: #0F2238 !important;
     }
     html:not(.dark) .glass-panel .bg-gray-900\/50,
     html:not(.dark) .glass-panel .bg-gray-900 {
-      background-color: #F3F4F6 !important;
-      border-color: #E5E7EB !important;
-      color: #374151 !important;
+      background-color: rgba(226, 241, 254, 0.72) !important;
+      border-color: rgba(125, 211, 252, 0.45) !important;
+      color: #1E3A5F !important;
+    }
+    html:not(.dark) .glass-panel .border-white\/10,
+    html:not(.dark) .glass-card .border-white\/10 {
+      border-color: rgba(14, 116, 178, 0.12) !important;
     }
     html:not(.dark) button[class*="bg-amber-500/20"] {
       color: #92400E !important;
+      background-color: rgba(251, 191, 36, 0.24) !important;
     }
-    html:not(.dark) button[class*="bg-sky-500/20"] {
+    html:not(.dark) button[class*="bg-sky-500/20"],
+    html:not(.dark) button[class*="bg-sky-500/15"] {
       color: #075985 !important;
+      background-color: rgba(14, 165, 233, 0.16) !important;
     }
     html:not(.dark) button[class*="bg-rose-500/20"] {
       color: #9F1239 !important;
+      background-color: rgba(244, 63, 94, 0.14) !important;
     }
-    html:not(.dark) .text-amber-300:not(button):not([class*="bg-"]) {
+    html:not(.dark) button[class*="bg-red-500/15"] {
+      color: #B91C1C !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+    }
+    html:not(.dark) button[class*="from-amber-500/20"] {
+      color: #92400E !important;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(253, 224, 71, 0.22)) !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+    }
+    html:not(.dark) .text-amber-300:not(button):not([class*="bg-"]):not(#receipt-preview-card *),
+    html:not(.dark) .text-amber-300\/90,
+    html:not(.dark) .text-amber-400:not(#receipt-preview-card *) {
       color: #B45309 !important;
     }
-    html:not(.dark) .text-gray-300:not(button, [class*="bg-"]) {
-      color: #374151 !important;
+    html:not(.dark) .text-sky-400:not(#receipt-preview-card *),
+    html:not(.dark) .text-sky-300:not(#receipt-preview-card *) {
+      color: #0369A1 !important;
     }
-    html:not(.dark) .text-gray-400:not(button, [class*="bg-"]) {
-      color: #6B7280 !important;
+    html:not(.dark) .text-emerald-400:not(#receipt-preview-card *),
+    html:not(.dark) .text-emerald-300:not(#receipt-preview-card *) {
+      color: #047857 !important;
+    }
+    html:not(.dark) .text-gray-200:not(#receipt-preview-card *) {
+      color: #162E4A !important;
+    }
+    html:not(.dark) .text-gray-300:not(button, [class*="bg-"]):not(#receipt-preview-card *) {
+      color: #2B4563 !important;
+    }
+    html:not(.dark) .glass-card.text-gray-300,
+    html:not(.dark) button.glass-card.text-gray-400,
+    html:not(.dark) button.glass-card.text-gray-300 {
+      color: #1E3A5F !important;
+    }
+    html:not(.dark) .text-gray-400:not(button, [class*="bg-"]):not(#receipt-preview-card *) {
+      color: #4D6A88 !important;
+    }
+    html:not(.dark) .nav-tab-btn:not(.nav-tab-active) {
+      color: #4B6B8A !important;
+    }
+    html:not(.dark) .nav-tab-btn:not(.nav-tab-active):hover {
+      color: #0F2238 !important;
+    }
+    html:not(.dark) #ranking-list .bg-gray-800 {
+      background-color: rgba(219, 238, 254, 0.95) !important;
+      color: #0F2238 !important;
+      border: 1px solid rgba(125, 211, 252, 0.5);
+    }
+    html:not(.dark) #ranking-list .bg-gray-900\/40 {
+      background-color: rgba(255, 255, 255, 0.85) !important;
+    }
+    html:not(.dark) #profile-level-badge,
+    html:not(.dark) #my-rank-num {
+      color: #92400E !important;
+    }
+    html:not(.dark) #ref-link-input {
+      color: #0F2238 !important;
+    }
+    html:not(.dark) .winter-seg-bar button:not(.bg-amber-500):not(.winter-hdr-stars):not(.winter-hdr-premium):not(.winter-hdr-gift) {
+      color: #335273 !important;
     }
 
-    /* Subtle, elegant accents matching Telegram */
+    /* Subtle Winter Crystalline Glows */
     .glow-gold {
-      box-shadow: 0 4px 14px -2px rgba(245, 166, 35, 0.25);
+      box-shadow: 0 6px 20px -4px rgba(245, 166, 35, 0.28), inset 0 1px 0 rgba(254, 243, 199, 0.18);
     }
     .glow-cyan {
-      box-shadow: 0 4px 14px -2px rgba(36, 129, 204, 0.25);
+      box-shadow: 0 6px 20px -4px rgba(56, 189, 248, 0.30), inset 0 1px 0 rgba(224, 242, 254, 0.22);
     }
     .glow-orbital {
-      box-shadow: 0 4px 14px -2px rgba(36, 129, 204, 0.20);
+      box-shadow: 0 6px 20px -4px rgba(56, 189, 248, 0.24);
     }
     .glow-emerald {
-      box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.20);
+      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.22);
     }
 
-    /* Active navigation pill styling (Telegram Native Accent) */
+    /* Active navigation pill styling (Frosted Glacier Accent) */
     .nav-tab-active {
-      background: rgba(36, 129, 204, 0.16) !important;
-      border: 1px solid rgba(46, 166, 255, 0.40) !important;
-      color: #2ea6ff !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.14) 100%) !important;
+      border: 1px solid rgba(125, 211, 252, 0.45) !important;
+      color: #7DD3FC !important;
       border-radius: 9999px !important;
-      box-shadow: 0 2px 8px rgba(36, 129, 204, 0.18);
+      box-shadow: 0 4px 14px -2px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(224, 242, 254, 0.22);
     }
     html:not(.dark) .nav-tab-active {
-      background: rgba(36, 129, 204, 0.12) !important;
-      border: 1px solid rgba(36, 129, 204, 0.35) !important;
-      color: #2481CC !important;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(56, 189, 248, 0.10) 100%) !important;
+      border: 1px solid rgba(14, 165, 233, 0.42) !important;
+      color: #0369A1 !important;
       border-radius: 9999px !important;
-      box-shadow: 0 2px 6px rgba(36, 129, 204, 0.12);
+      box-shadow: 0 3px 10px -2px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    /* High-end Solid CTA Buttons */
+    /* High-end Solid CTA Buttons (Winter Frost Bevel) */
     .btn-gold-3d {
-      background: #F5A623;
-      color: #000000 !important;
-      font-weight: 700;
-      box-shadow: 0 3px 12px rgba(245, 166, 35, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+      color: #0F172A !important;
+      font-weight: 800;
+      box-shadow: 0 6px 18px -4px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(254, 243, 199, 0.45);
     }
     .btn-cyan-3d {
-      background: #2481CC;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
       color: #FFFFFF !important;
-      font-weight: 700;
-      box-shadow: 0 3px 12px rgba(36, 129, 204, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 800;
+      box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+      border: 1px solid rgba(224, 242, 254, 0.35);
     }
 
-    /* Smooth tactile button response - No fake shimmering light lines */
+    /* Smooth tactile button response */
     .btn-shimmer {
       position: relative;
-      transition: transform 0.12s ease-out, opacity 0.12s ease-out, box-shadow 0.12s ease-out;
+      transition: transform 0.12s ease-out, opacity 0.12s ease-out, box-shadow 0.15s ease-out;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
     }
     .btn-shimmer:active {
       transform: scale(0.98);
@@ -288,13 +588,20 @@
       display: none !important;
     }
 
-    /* ==================== SAHIY STARS — 3.5s SHAXSIY KUTIB OLISH SPLASH ==================== */
+    /* ==================== SAHIY STARS — WINTER 3.5s SHAXSIY KUTIB OLISH SPLASH ==================== */
     #splash-screen {
-      background: radial-gradient(circle at 50% 38%, #111f35 0%, #09101c 58%, #060a12 100%);
+      background:
+        radial-gradient(ellipse 90% 50% at 50% 28%, rgba(56, 189, 248, 0.18) 0%, transparent 62%),
+        radial-gradient(circle at 50% 42%, #0F2442 0%, #071326 56%, #040A14 100%);
       transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
                   transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: opacity, transform;
       animation: sahiyWelcomeFailsafe 4.2s ease-out forwards;
+    }
+    html:not(.dark) #splash-screen {
+      background:
+        radial-gradient(ellipse 95% 52% at 50% 24%, rgba(125, 211, 252, 0.46) 0%, transparent 64%),
+        radial-gradient(circle at 50% 44%, #F7FBFF 0%, #E2F1FD 58%, #CFE6FB 100%);
     }
     #splash-screen.sahiy-exit {
       opacity: 0 !important;
@@ -307,33 +614,40 @@
     }
     .sw-glow {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 197, 86, 0.16) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 72%);
-      filter: blur(28px);
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, rgba(251, 191, 36, 0.14) 46%, transparent 72%);
+      filter: blur(30px);
       opacity: 0;
       transform: scale(0.7);
       animation: swGlowIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
       pointer-events: none;
     }
+    html:not(.dark) .sw-glow {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.30) 0%, rgba(255, 255, 255, 0.75) 50%, transparent 74%);
+    }
     @keyframes swGlowIn {
       0% { opacity: 0; transform: scale(0.7); }
       60% { opacity: 1; transform: scale(1.06); }
-      100% { opacity: 0.85; transform: scale(1); }
+      100% { opacity: 0.88; transform: scale(1); }
     }
     .sw-avatar-wrap {
       position: relative;
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(145deg, rgba(251, 211, 109, 0.85), rgba(56, 189, 248, 0.45));
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 197, 86, 0.18);
+      padding: 2.5px;
+      background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(251, 191, 36, 0.78), rgba(56, 189, 248, 0.80));
+      box-shadow: 0 14px 36px rgba(2, 10, 26, 0.55), 0 0 28px rgba(56, 189, 248, 0.24);
       opacity: 0;
       transform: translateY(16px) scale(0.86);
       animation: swLogoIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
       margin-bottom: 24px;
+    }
+    html:not(.dark) .sw-avatar-wrap {
+      background: linear-gradient(145deg, #FFFFFF, #38BDF8, #F59E0B);
+      box-shadow: 0 14px 32px rgba(14, 74, 130, 0.18), 0 0 24px rgba(56, 189, 248, 0.28);
     }
     .sw-avatar-img {
       width: 100%;
@@ -347,12 +661,15 @@
     }
     .sw-salute {
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.04em;
-      color: rgba(186, 208, 232, 0.78);
+      color: rgba(186, 230, 253, 0.84);
       opacity: 0;
       transform: translateY(12px);
       animation: swRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+    }
+    html:not(.dark) .sw-salute {
+      color: #2E5A84;
     }
     .sw-name {
       margin-top: 6px;
@@ -362,7 +679,7 @@
       letter-spacing: -0.01em;
       max-width: 88vw;
       word-break: break-word;
-      background: linear-gradient(180deg, #ffffff 18%, #f6d580 100%);
+      background: linear-gradient(180deg, #FFFFFF 18%, #BAE6FD 62%, #FDE68A 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -370,14 +687,23 @@
       transform: translateY(16px);
       animation: swRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
     }
+    html:not(.dark) .sw-name {
+      background: linear-gradient(135deg, #0C2340 15%, #0369A1 68%, #B45309 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     .sw-welcome {
       margin-top: 12px;
       font-size: 15px;
       font-weight: 600;
-      color: rgba(241, 245, 249, 0.9);
+      color: rgba(240, 249, 255, 0.92);
       opacity: 0;
       transform: translateY(12px);
       animation: swRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+    }
+    html:not(.dark) .sw-welcome {
+      color: #0F2238;
     }
     .sw-sub {
       margin-top: 18px;
@@ -388,13 +714,21 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(226, 236, 248, 0.72);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      letter-spacing: 0.05em;
+      color: rgba(224, 242, 254, 0.86);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       transform: translateY(10px);
       animation: swRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.48s forwards;
+    }
+    html:not(.dark) .sw-sub {
+      color: #075985;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      box-shadow: 0 4px 12px -2px rgba(14, 74, 130, 0.10);
     }
     @keyframes swRise {
       to { opacity: 1; transform: translateY(0); }
@@ -413,7 +747,7 @@
       <p id="splash-salute" class="sw-salute">Assalomu alaykum,</p>
       <h1 id="splash-greeting-name" class="sw-name">Aziz mijoz</h1>
       <p class="sw-welcome">Sahiy Stars’ga xush kelibsiz!</p>
-      <div class="sw-sub">Tez &middot; Ishonchli &middot; 24/7 Avtomatik</div>
+      <div class="sw-sub">❄️ Qishki mavsum &middot; Tez &middot; 24/7 Avtomatik</div>
       <!-- Hidden legacy holders -->
       <div id="splash-status-text" class="hidden"></div>
       <div id="splash-percent-txt" class="hidden"></div>
@@ -421,22 +755,22 @@
     </div>
   </div>
 
-  <!-- ==================== DYNAMIC MESH AMBIENT CANVAS ==================== -->
-  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none -z-10 w-full h-full"></canvas>
+  <!-- ==================== WINTER SNOWFALL AMBIENT CANVAS (ALWAYS ON) ==================== -->
+  <canvas id="bg-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-[55] w-full h-full"></canvas>
 
   <!-- ==================== TOP NAVIGATION HEADER ==================== -->
   <header class="sticky top-0 z-40 glass-panel px-3 py-2 flex items-center justify-between gap-1.5 transition-colors shadow-sm">
     <!-- Chap tomon: Segmented Switch [Stars] [Premium] [Gift] -->
-    <div class="grid grid-cols-3 items-center gap-0.5 bg-slate-200/80 dark:bg-black/50 p-1 rounded-2xl border border-slate-300/80 dark:border-white/10 shrink min-w-0">
-      <button onclick="switchServiceMode('stars')" id="hdr-btn-stars" class="px-2 py-1.5 rounded-xl text-[11px] font-black transition-all bg-amber-500 text-gray-950 shadow-sm flex items-center justify-center space-x-1 whitespace-nowrap">
+    <div class="winter-seg-bar grid grid-cols-3 items-center gap-0.5 p-1 rounded-2xl shrink min-w-0">
+      <button onclick="switchServiceMode('stars')" id="hdr-btn-stars" class="winter-hdr-stars px-2 py-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 whitespace-nowrap">
         <span>⭐️</span>
         <span data-i18n="stars">Stars</span>
       </button>
-      <button onclick="switchServiceMode('premium')" id="hdr-btn-premium" class="px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center space-x-1 whitespace-nowrap">
+      <button onclick="switchServiceMode('premium')" id="hdr-btn-premium" class="winter-hdr-inactive px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center space-x-1 whitespace-nowrap">
         <span>💎</span>
         <span data-i18n="premium">Premium</span>
       </button>
-      <button onclick="switchServiceMode('gift')" id="hdr-btn-gift" class="px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center space-x-1 whitespace-nowrap">
+      <button onclick="switchServiceMode('gift')" id="hdr-btn-gift" class="winter-hdr-inactive px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center space-x-1 whitespace-nowrap">
         <span>🎁</span>
         <span data-i18n="gift">Gift</span>
       </button>
@@ -445,13 +779,13 @@
     <!-- O'ng tomon: Balans Kapsulasi + Refresh -->
     <div class="flex items-center space-x-1.5 shrink-0">
       <!-- Balans Kapsulasi (Bosganda to'lov modalini ochadi) -->
-      <button onclick="openDepositModal()" class="flex items-center space-x-1.5 bg-slate-200/80 dark:bg-black/50 hover:bg-slate-300/70 dark:hover:bg-black/60 border border-amber-500/40 px-2.5 py-1.5 rounded-2xl transition-all active:scale-95 shadow-sm whitespace-nowrap shrink-0">
+      <button onclick="openDepositModal()" class="winter-bal-pill flex items-center space-x-1.5 px-2.5 py-1.5 rounded-2xl transition-all active:scale-95 whitespace-nowrap shrink-0">
         <span class="text-xs shrink-0">💳</span>
         <span class="text-[11px] font-black font-mono text-amber-600 dark:text-amber-400 tracking-tight whitespace-nowrap" id="header-balance">0 so'm</span>
       </button>
 
       <!-- Tezkor Refresh Tugmasi -->
-      <button onclick="refreshDataManually()" title="Yangilash" class="w-8 h-8 rounded-xl glass-card flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-amber-400 active:scale-90 transition-all shrink-0">
+      <button onclick="refreshDataManually()" title="Yangilash" class="w-8 h-8 rounded-xl glass-card flex items-center justify-center text-sky-600 dark:text-sky-300 hover:text-amber-500 active:scale-90 transition-all shrink-0">
         <svg id="refresh-spin" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
         </svg>
@@ -468,7 +802,7 @@
       <!-- Xizmatlar Bo'limi (Telegram Stars & Premium cards with Proof tags) -->
       <div class="grid grid-cols-2 gap-2.5">
         <!-- Stars Kartasi (Sariq ishlov) -->
-        <div onclick="switchServiceMode('stars')" id="card-service-stars" class="glass-panel rounded-2xl p-3.5 border border-amber-500/60 bg-gradient-to-b from-amber-500/10 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-gold">
+        <div onclick="switchServiceMode('stars')" id="card-service-stars" class="winter-frost-sheen glass-panel rounded-2xl p-3.5 border border-amber-500/60 bg-gradient-to-b from-amber-500/12 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-gold">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-2xl">⭐️</span>
             <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-gray-950">Avtomat</span>
@@ -482,7 +816,7 @@
         </div>
 
         <!-- Premium Kartasi (Moviy ishlov) -->
-        <div onclick="switchServiceMode('premium')" id="card-service-premium" class="glass-panel rounded-2xl p-3.5 border border-white/10 dark:border-white/10 hover:border-sky-500/50 cursor-pointer active:scale-95 transition-all">
+        <div onclick="switchServiceMode('premium')" id="card-service-premium" class="winter-frost-sheen glass-panel rounded-2xl p-3.5 border border-white/10 dark:border-white/10 hover:border-sky-500/50 cursor-pointer active:scale-95 transition-all">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-2xl">💎</span>
             <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">VIP</span>
@@ -497,7 +831,7 @@
       </div>
 
       <!-- Telegram Gift Kartasi (To'liq kenglikda) -->
-      <div onclick="switchServiceMode('gift')" id="card-service-gift" class="glass-panel rounded-2xl px-4 py-3 border border-white/10 hover:border-rose-500/50 cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between">
+      <div onclick="switchServiceMode('gift')" id="card-service-gift" class="winter-frost-sheen glass-panel rounded-2xl px-4 py-3 border border-white/10 hover:border-rose-500/50 cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <span class="text-2xl">🎁</span>
           <div>
@@ -562,7 +896,7 @@
               <span>👤</span>
               <span data-i18n="for_myself">O'zimga</span>
             </button>
-            <button id="btn-other-stars" onclick="selectRecipientType('other')" class="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 dark:bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95">
+            <button id="btn-other-stars" onclick="selectRecipientType('other')" class="winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95">
               <span>🎁</span>
               <span data-i18n="for_gift">Boshqa birovga</span>
             </button>
@@ -698,7 +1032,7 @@
               <span>👤</span>
               <span data-i18n="for_myself">O'zimga</span>
             </button>
-            <button id="btn-other-prem" onclick="selectPremRecipientType('other')" class="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95">
+            <button id="btn-other-prem" onclick="selectPremRecipientType('other')" class="winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95">
               <span>🎁</span>
               <span data-i18n="for_gift">Sovg'a qilish</span>
             </button>
@@ -729,7 +1063,7 @@
               <p class="text-[11px] text-gray-500 dark:text-gray-400" data-i18n="admin_direct_sub">Lichkada tezkor faollashtiriladi</p>
               <div class="text-sm font-black text-sky-600 dark:text-sky-400 font-mono" id="price-prem-1m">45,000 so'm</div>
             </div>
-            <button onclick="openAdminChat()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-gray-950 font-black text-xs active:scale-95 transition shadow-lg shadow-sky-500/25">
+            <button onclick="openAdminChat()" class="btn-winter-prem-direct px-4 py-2.5 rounded-xl font-black text-xs active:scale-95 transition">
               <span data-i18n="take_btn">Olish 💬</span>
             </button>
           </div>
@@ -744,7 +1078,7 @@
               <p class="text-[11px] text-gray-500 dark:text-gray-400">Oyiga ~52,000 so'm • Darhol ulanadi</p>
               <div class="text-sm font-black text-sky-600 dark:text-sky-400 font-mono" id="price-prem-3m">155,999 so'm</div>
             </div>
-            <button onclick="handlePremiumAction(3)" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-sky-500 hover:text-gray-950 text-white font-bold text-xs border border-gray-700 active:scale-95 transition">
+            <button onclick="handlePremiumAction(3)" class="btn-winter-buy px-4 py-2.5 rounded-xl font-bold text-xs active:scale-95 transition">
               <span data-i18n="buy_btn">Xarid qilish</span>
             </button>
           </div>
@@ -759,7 +1093,7 @@
               <p class="text-[11px] text-gray-500 dark:text-gray-400">Oyiga ~35,000 so'm • Eng ommabop</p>
               <div class="text-sm font-black text-sky-600 dark:text-sky-400 font-mono" id="price-prem-6m">209,999 so'm</div>
             </div>
-            <button onclick="handlePremiumAction(6)" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-sky-500 hover:text-gray-950 text-white font-bold text-xs border border-gray-700 active:scale-95 transition">
+            <button onclick="handlePremiumAction(6)" class="btn-winter-buy px-4 py-2.5 rounded-xl font-bold text-xs active:scale-95 transition">
               <span data-i18n="buy_btn">Xarid qilish</span>
             </button>
           </div>
@@ -774,7 +1108,7 @@
               <p class="text-[11px] text-gray-500 dark:text-gray-400">Oyiga ~31,600 so'm • 1 yil erkinlik</p>
               <div class="text-sm font-black text-sky-600 dark:text-sky-400 font-mono" id="price-prem-12m">379,999 so'm</div>
             </div>
-            <button onclick="handlePremiumAction(12)" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-sky-500 hover:text-gray-950 text-white font-bold text-xs border border-gray-700 active:scale-95 transition">
+            <button onclick="handlePremiumAction(12)" class="btn-winter-buy px-4 py-2.5 rounded-xl font-bold text-xs active:scale-95 transition">
               <span data-i18n="buy_btn">Xarid qilish</span>
             </button>
           </div>
@@ -795,7 +1129,7 @@
               <span>👤</span>
               <span data-i18n="for_myself">O'zimga</span>
             </button>
-            <button id="btn-other-gift" onclick="selectGiftRecipientType('other')" class="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95">
+            <button id="btn-other-gift" onclick="selectGiftRecipientType('other')" class="winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95">
               <span>🎁</span>
               <span data-i18n="for_gift">Boshqa hisobga</span>
             </button>
@@ -841,7 +1175,7 @@
                 <span>👤</span>
                 <span>Akkaunt nomidan</span>
               </button>
-              <button id="btn-gift-anon" onclick="selectGiftAnonymity(true)" class="flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-2xl text-[11px] font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95">
+              <button id="btn-gift-anon" onclick="selectGiftAnonymity(true)" class="winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-2xl text-[11px] font-bold transition-all active:scale-95">
                 <span>🎭</span>
                 <span>Anonim (Yashirin)</span>
               </button>
@@ -885,7 +1219,7 @@
 
       <!-- Kategoriya Filtrlari -->
       <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 no-scrollbar">
-        <button onclick="filterOrders('ALL')" id="filter-all" class="h-9 px-3.5 rounded-xl text-xs font-bold transition-all bg-amber-500 text-gray-950 shadow-sm whitespace-nowrap inline-flex items-center justify-center shrink-0" data-i18n="all">Hammasi</button>
+        <button onclick="filterOrders('ALL')" id="filter-all" class="winter-hdr-stars h-9 px-3.5 rounded-xl text-xs font-black transition-all whitespace-nowrap inline-flex items-center justify-center shrink-0" data-i18n="all">Hammasi</button>
         <button onclick="filterOrders('STARS')" id="filter-stars" class="h-9 px-3.5 rounded-xl text-xs font-bold transition-all glass-card text-gray-400 hover:text-white whitespace-nowrap inline-flex items-center justify-center space-x-1 shrink-0"><span>Stars</span><span>⭐️</span></button>
         <button onclick="filterOrders('PREMIUM')" id="filter-prem" class="h-9 px-3.5 rounded-xl text-xs font-bold transition-all glass-card text-gray-400 hover:text-white whitespace-nowrap inline-flex items-center justify-center space-x-1 shrink-0"><span>Premium</span><span>💎</span></button>
         <button onclick="filterOrders('GIFT')" id="filter-gift" class="h-9 px-3.5 rounded-xl text-xs font-bold transition-all glass-card text-gray-400 hover:text-white whitespace-nowrap inline-flex items-center justify-center space-x-1 shrink-0"><span>Gift</span><span>🎁</span></button>
@@ -915,11 +1249,11 @@
       </div>
 
       <!-- Vaqt oralig'i filtrlari (Image 2 dagi kapsulalar: Bugun, Hafta, Oy, Hammasi) -->
-      <div class="flex items-center space-x-1.5 p-1 bg-black/40 dark:bg-black/50 rounded-2xl border border-white/10">
-        <button onclick="setRankingPeriod('today')" id="rank-tab-today" class="flex-1 py-1.5 rounded-xl text-xs font-black transition-all bg-amber-500 text-gray-950 shadow-sm" data-i18n="today">Bugun</button>
-        <button onclick="setRankingPeriod('week')" id="rank-tab-week" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-gray-400 hover:text-white" data-i18n="week">Hafta</button>
-        <button onclick="setRankingPeriod('month')" id="rank-tab-month" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-gray-400 hover:text-white" data-i18n="month">Oy</button>
-        <button onclick="setRankingPeriod('all')" id="rank-tab-all" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-gray-400 hover:text-white" data-i18n="all_time">Hammasi</button>
+      <div class="winter-seg-bar flex items-center space-x-1.5 p-1 rounded-2xl">
+        <button onclick="setRankingPeriod('today')" id="rank-tab-today" class="winter-hdr-stars flex-1 py-1.5 rounded-xl text-xs font-black transition-all" data-i18n="today">Bugun</button>
+        <button onclick="setRankingPeriod('week')" id="rank-tab-week" class="winter-hdr-inactive flex-1 py-1.5 rounded-xl text-xs font-bold transition-all" data-i18n="week">Hafta</button>
+        <button onclick="setRankingPeriod('month')" id="rank-tab-month" class="winter-hdr-inactive flex-1 py-1.5 rounded-xl text-xs font-bold transition-all" data-i18n="month">Oy</button>
+        <button onclick="setRankingPeriod('all')" id="rank-tab-all" class="winter-hdr-inactive flex-1 py-1.5 rounded-xl text-xs font-bold transition-all" data-i18n="all_time">Hammasi</button>
       </div>
 
       <!-- OLYMPIC PODIUM (Image 2 ga 100% mos shohsupa - faqat xaridlar bo'lganda ko'rinadi) -->
@@ -1124,10 +1458,10 @@
             <span class="text-lg">🌐</span>
             <span class="text-xs font-bold text-gray-200" data-i18n="language">Ilova tili</span>
           </div>
-          <div class="flex items-center space-x-1 bg-black/40 p-1 rounded-xl border border-white/10">
-            <button onclick="setAppLanguage('uz')" id="lang-btn-uz" class="px-2 py-1 rounded-lg text-[10px] font-bold transition bg-amber-500 text-gray-950">UZ</button>
-            <button onclick="setAppLanguage('ru')" id="lang-btn-ru" class="px-2 py-1 rounded-lg text-[10px] font-bold transition text-gray-400 hover:text-white">RU</button>
-            <button onclick="setAppLanguage('en')" id="lang-btn-en" class="px-2 py-1 rounded-lg text-[10px] font-bold transition text-gray-400 hover:text-white">EN</button>
+          <div class="winter-seg-bar flex items-center space-x-1 p-1 rounded-xl">
+            <button onclick="setAppLanguage('uz')" id="lang-btn-uz" class="winter-hdr-stars px-2 py-1 rounded-lg text-[10px] font-bold transition">UZ</button>
+            <button onclick="setAppLanguage('ru')" id="lang-btn-ru" class="winter-hdr-inactive px-2 py-1 rounded-lg text-[10px] font-bold transition">RU</button>
+            <button onclick="setAppLanguage('en')" id="lang-btn-en" class="winter-hdr-inactive px-2 py-1 rounded-lg text-[10px] font-bold transition">EN</button>
           </div>
         </div>
 
@@ -1223,16 +1557,16 @@
   </main>
 
   <!-- ==================== TO'LOV VA DEPOZIT MODALI (Click & Payme) ==================== -->
-  <div id="deposit-modal" onclick="if(event.target === this) closeDepositModal()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all duration-300">
+  <div id="deposit-modal" onclick="if(event.target === this) closeDepositModal()" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all duration-300">
     <div class="w-full max-w-sm glass-panel rounded-t-3xl sm:rounded-3xl p-5 border border-amber-500/40 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="w-12 h-1 bg-gray-600 rounded-full mx-auto sm:hidden"></div>
+      <div class="w-12 h-1 bg-sky-400/40 rounded-full mx-auto sm:hidden"></div>
 
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center space-x-2">
           <span class="text-xl">💳</span>
           <h3 class="font-black text-white text-sm" data-i18n="deposit_title">Hisobni to'ldirish</h3>
         </div>
-        <button onclick="closeDepositModal()" class="w-7 h-7 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closeDepositModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <!-- Summa tanlash formasi (Chek ochilganda yashiriladi) -->
@@ -1258,7 +1592,7 @@
           </div>
         </div>
 
-        <button id="btn-generate-deposit" onclick="generateDepositInvoice()" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-amber-500/20 active:scale-95 transition">
+        <button id="btn-generate-deposit" onclick="generateDepositInvoice()" class="btn-shimmer w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 hover:from-amber-400 text-gray-950 font-black text-sm flex items-center justify-center space-x-2 shadow-xl shadow-amber-500/25 active:scale-95 transition">
           <span id="btn-invoice-lbl" data-i18n="create_invoice">To'lov qilish</span>
         </button>
       </div>
@@ -1407,12 +1741,12 @@
   </div>
 
   <!-- ==================== XARIDNI TASDIQLASH MODALI ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
+  <div id="confirm-modal" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
     <div class="w-full max-w-sm glass-panel rounded-t-3xl sm:rounded-3xl p-5 border border-white/15 space-y-4 shadow-2xl">
-      <div class="w-12 h-1 bg-gray-600 rounded-full mx-auto sm:hidden"></div>
+      <div class="w-12 h-1 bg-sky-400/40 rounded-full mx-auto sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <h3 class="font-black text-white text-sm" data-i18n="confirm_order">Xaridni tasdiqlang 🛒</h3>
-        <button onclick="closeConfirmModal()" class="w-7 h-7 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closeConfirmModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <div class="space-y-2 text-xs bg-black/40 p-3.5 rounded-2xl border border-white/10">
@@ -1439,21 +1773,21 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button onclick="closeConfirmModal()" class="py-3 rounded-2xl border border-white/10 text-gray-300 text-xs font-bold hover:bg-gray-800 active:scale-95 transition" data-i18n="cancel">Bekor qilish</button>
+        <button onclick="closeConfirmModal()" class="winter-btn-secondary py-3 rounded-2xl text-xs font-bold active:scale-95 transition" data-i18n="cancel">Bekor qilish</button>
         <button id="btn-modal-confirm" onclick="executePurchase()" class="btn-shimmer py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-gray-950 text-xs font-black shadow-lg shadow-amber-500/25 active:scale-95 transition" data-i18n="confirm">Tasdiqlash ✅</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== RASMIY KVITANSIYA / CHEK MODALI ==================== -->
-  <div id="receipt-share-modal" onclick="if(event.target === this) closeReceiptModal()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all">
+  <div id="receipt-share-modal" onclick="if(event.target === this) closeReceiptModal()" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4 transition-all">
     <div class="w-full max-w-sm glass-panel rounded-3xl p-5 border border-amber-500/40 space-y-4 shadow-2xl relative">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center space-x-2">
           <span class="text-xl">🧾</span>
           <h3 class="font-black text-white text-sm" data-i18n="receipt_title">Xarid Kvitansiyasi</h3>
         </div>
-        <button onclick="closeReceiptModal()" class="w-7 h-7 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closeReceiptModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <!-- Kvitansiya ko'rinishi (Preview Card) -->
@@ -1516,14 +1850,14 @@
   </div>
 
   <!-- ==================== OMAD BARABANI MODALI ==================== -->
-  <div id="wheel-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all">
+  <div id="wheel-modal" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4 transition-all">
     <div class="w-full max-w-sm glass-panel rounded-3xl p-5 border border-amber-500/40 space-y-4 shadow-2xl relative text-center">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center space-x-2">
           <span class="text-xl">🎡</span>
           <h3 class="font-black text-white text-sm">Omad Barabani</h3>
         </div>
-        <button onclick="closeWheelModal()" class="w-7 h-7 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closeWheelModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <!-- Info badge -->
@@ -1560,14 +1894,14 @@
   </div>
 
   <!-- ==================== PROMOKOD MODALI ==================== -->
-  <div id="promo-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all">
+  <div id="promo-modal" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4 transition-all">
     <div class="w-full max-w-sm glass-panel rounded-3xl p-5 border border-emerald-500/40 space-y-4 shadow-2xl relative">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center space-x-2">
           <span class="text-xl">🎟</span>
           <h3 class="font-black text-white text-sm">Promokod faollashtirish</h3>
         </div>
-        <button onclick="closePromoModal()" class="w-7 h-7 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closePromoModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <div class="bg-black/40 p-3 rounded-2xl border border-white/10 text-xs text-gray-300">
@@ -1587,10 +1921,10 @@
       <div id="promo-result-msg" class="text-xs font-bold min-h-[16px] text-center"></div>
 
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button onclick="closePromoModal()" class="py-3 rounded-2xl border border-white/10 text-gray-300 text-xs font-bold hover:bg-gray-800 active:scale-95 transition">
+        <button onclick="closePromoModal()" class="winter-btn-secondary py-3 rounded-2xl text-xs font-bold active:scale-95 transition">
           Bekor qilish
         </button>
-        <button id="btn-redeem-promo" onclick="redeemPromoAction()" class="py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-400 text-gray-950 text-xs font-black shadow-lg shadow-emerald-500/25 active:scale-95 transition">
+        <button id="btn-redeem-promo" onclick="redeemPromoAction()" class="btn-shimmer py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-400 text-gray-950 text-xs font-black shadow-lg shadow-emerald-500/25 active:scale-95 transition">
           Faollashtirish ✨
         </button>
       </div>
@@ -1598,14 +1932,14 @@
   </div>
 
   <!-- ==================== REFERAL TIZIMI MODALI ==================== -->
-  <div id="referral-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all">
+  <div id="referral-modal" class="winter-modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4 transition-all">
     <div class="w-full max-w-sm glass-panel rounded-3xl p-5 border border-sky-500/40 space-y-4 shadow-2xl relative">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center space-x-2">
           <span class="text-xl">👥</span>
           <h3 class="font-black text-white text-sm">Do'stlarni taklif qilish</h3>
         </div>
-        <button onclick="closeReferralModal()" class="w-7 h-7 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white text-xs">✕</button>
+        <button onclick="closeReferralModal()" class="winter-close-btn w-7 h-7 rounded-full flex items-center justify-center text-xs transition active:scale-90">✕</button>
       </div>
 
       <!-- Qoidalar kartasi -->
@@ -2091,9 +2425,9 @@
         const btn = document.getElementById(`lang-btn-${l}`);
         if (btn) {
           if (l === lang) {
-            btn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold transition bg-amber-500 text-gray-950';
+            btn.className = 'winter-hdr-stars px-2 py-1 rounded-lg text-[10px] font-bold transition';
           } else {
-            btn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold transition text-gray-400 hover:text-white';
+            btn.className = 'winter-hdr-inactive px-2 py-1 rounded-lg text-[10px] font-bold transition';
           }
         }
       });
@@ -2118,15 +2452,15 @@
       if (isDark) {
         document.documentElement.classList.add('dark');
         document.getElementById('theme-icon').innerText = '🌙';
-        document.getElementById('theme-lbl').innerText = 'Tungi rejim';
-        if (tg?.setHeaderColor) tg.setHeaderColor('#0E1621');
-        if (tg?.setBackgroundColor) tg.setBackgroundColor('#0E1621');
+        document.getElementById('theme-lbl').innerText = 'Tungi rejim (Qishki)';
+        if (tg?.setHeaderColor) tg.setHeaderColor('#071326');
+        if (tg?.setBackgroundColor) tg.setBackgroundColor('#060D1A');
       } else {
         document.documentElement.classList.remove('dark');
         document.getElementById('theme-icon').innerText = '☀️';
-        document.getElementById('theme-lbl').innerText = 'Kunduzgi rejim';
-        if (tg?.setHeaderColor) tg.setHeaderColor('#F4F5F7');
-        if (tg?.setBackgroundColor) tg.setBackgroundColor('#F4F5F7');
+        document.getElementById('theme-lbl').innerText = 'Kunduzgi rejim (Qishki)';
+        if (tg?.setHeaderColor) tg.setHeaderColor('#DFEEFB');
+        if (tg?.setBackgroundColor) tg.setBackgroundColor('#E3F0FB');
       }
     }
 
@@ -2136,7 +2470,7 @@
       playSound('pop');
       triggerHaptic('medium');
       initTheme();
-      showToast(isDark ? "Tungi rejim yoqildi 🌙" : "Kunduzgi rejim yoqildi ☀️", isDark ? "🌙" : "☀️");
+      showToast(isDark ? "Tungi qishki rejim yoqildi ❄️🌙" : "Kunduzgi qishki rejim yoqildi ❄️☀️", isDark ? "🌙" : "☀️");
     }
 
     function toggleSoundSetting(val) {
@@ -2230,27 +2564,27 @@
       const cardPrem = document.getElementById('card-service-premium');
       const cardGift = document.getElementById('card-service-gift');
 
-      const inactiveBtnCls = 'px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center space-x-1 whitespace-nowrap';
-      const inactiveCardCls = 'glass-panel rounded-2xl p-3.5 border border-white/10 hover:border-white/30 cursor-pointer active:scale-95 transition-all';
+      const inactiveBtnCls = 'winter-hdr-inactive px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center space-x-1 whitespace-nowrap';
+      const inactiveCardCls = 'winter-frost-sheen glass-panel rounded-2xl p-3.5 border border-white/10 hover:border-sky-400/40 cursor-pointer active:scale-95 transition-all';
 
       [secStars, secPrem, secGift].forEach(s => { if (s) s.classList.add('hidden'); });
       [btnStars, btnPrem, btnGift].forEach(b => { if (b) b.className = inactiveBtnCls; });
       if (cardStars) cardStars.className = inactiveCardCls;
       if (cardPrem) cardPrem.className = inactiveCardCls;
-      if (cardGift) cardGift.className = 'glass-panel rounded-2xl px-4 py-3 border border-white/10 hover:border-rose-500/50 cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between';
+      if (cardGift) cardGift.className = 'winter-frost-sheen glass-panel rounded-2xl px-4 py-3 border border-white/10 hover:border-rose-500/50 cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between';
 
       if (mode === 'stars') {
-        if (btnStars) btnStars.className = 'px-2 py-1.5 rounded-xl text-[11px] font-black transition-all bg-amber-500 text-gray-950 shadow-sm flex items-center justify-center space-x-1 whitespace-nowrap';
+        if (btnStars) btnStars.className = 'winter-hdr-stars px-2 py-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 whitespace-nowrap';
         if (secStars) secStars.classList.remove('hidden');
-        if (cardStars) cardStars.className = 'glass-panel rounded-2xl p-3.5 border border-amber-500/60 bg-gradient-to-b from-amber-500/10 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-gold';
+        if (cardStars) cardStars.className = 'winter-frost-sheen glass-panel rounded-2xl p-3.5 border border-amber-500/60 bg-gradient-to-b from-amber-500/12 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-gold';
       } else if (mode === 'premium') {
-        if (btnPrem) btnPrem.className = 'px-2 py-1.5 rounded-xl text-[11px] font-black transition-all bg-sky-500 text-gray-950 shadow-sm flex items-center justify-center space-x-1 whitespace-nowrap';
+        if (btnPrem) btnPrem.className = 'winter-hdr-premium keep-white px-2 py-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 whitespace-nowrap';
         if (secPrem) secPrem.classList.remove('hidden');
-        if (cardPrem) cardPrem.className = 'glass-panel rounded-2xl p-3.5 border border-sky-500/60 bg-gradient-to-b from-sky-500/10 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-cyan';
+        if (cardPrem) cardPrem.className = 'winter-frost-sheen glass-panel rounded-2xl p-3.5 border border-sky-500/60 bg-gradient-to-b from-sky-500/12 to-transparent cursor-pointer active:scale-95 transition-all shadow-sm glow-cyan';
       } else if (mode === 'gift') {
-        if (btnGift) btnGift.className = 'px-2 py-1.5 rounded-xl text-[11px] font-black transition-all bg-rose-500 text-white shadow-sm flex items-center justify-center space-x-1 whitespace-nowrap keep-white';
+        if (btnGift) btnGift.className = 'winter-hdr-gift keep-white px-2 py-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 whitespace-nowrap';
         if (secGift) secGift.classList.remove('hidden');
-        if (cardGift) cardGift.className = 'glass-panel rounded-2xl px-4 py-3 border border-rose-500/60 bg-gradient-to-r from-rose-500/10 to-transparent cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between shadow-sm';
+        if (cardGift) cardGift.className = 'winter-frost-sheen glass-panel rounded-2xl px-4 py-3 border border-rose-500/60 bg-gradient-to-r from-rose-500/12 to-transparent cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between shadow-sm';
         loadGiftsCatalog(false);
       }
     }
@@ -2365,12 +2699,12 @@
 
       if (type === 'self') {
         btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-amber-500/60 bg-amber-500/20 text-amber-300 transition-all shadow-md active:scale-95';
-        btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnOther.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.add('hidden');
         if (badge) badge.innerText = "👤 O'z hisobingizga";
       } else {
         btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-amber-500/60 bg-amber-500/20 text-amber-300 transition-all shadow-md active:scale-95';
-        btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnSelf.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.remove('hidden');
         if (badge) badge.innerText = "🎁 Boshqa hisobga";
         setTimeout(() => document.getElementById('stars-target-user-input')?.focus(), 150);
@@ -2388,12 +2722,12 @@
 
       if (type === 'self') {
         btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-sky-500/60 bg-sky-500/20 text-sky-300 transition-all shadow-md active:scale-95';
-        btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnOther.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.add('hidden');
         if (badge) badge.innerText = "👤 O'z profilingizga";
       } else {
         btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-sky-500/60 bg-sky-500/20 text-sky-300 transition-all shadow-md active:scale-95';
-        btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnSelf.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.remove('hidden');
         if (badge) badge.innerText = "🎁 Sovg'a sifatida";
         setTimeout(() => document.getElementById('prem-target-user-input')?.focus(), 150);
@@ -2449,12 +2783,12 @@
 
       if (type === 'self') {
         btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-rose-500/60 bg-rose-500/20 text-rose-500 dark:text-rose-300 transition-all shadow-md active:scale-95';
-        btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnOther.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.add('hidden');
         if (badge) badge.innerText = "👤 O'z profilingizga";
       } else {
         btnOther.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-black border border-rose-500/60 bg-rose-500/20 text-rose-500 dark:text-rose-300 transition-all shadow-md active:scale-95';
-        btnSelf.className = 'flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+        btnSelf.className = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all active:scale-95';
         wrap.classList.remove('hidden');
         if (badge) badge.innerText = "🎁 Boshqa hisobga";
         setTimeout(() => document.getElementById('gift-target-user-input')?.focus(), 150);
@@ -2468,7 +2802,7 @@
       const btnVis = document.getElementById('btn-gift-visible');
       const btnAnon = document.getElementById('btn-gift-anon');
       const activeCls = 'flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-2xl text-[11px] font-black border border-rose-500/60 bg-rose-500/20 text-rose-500 dark:text-rose-300 transition-all active:scale-95';
-      const inactCls = 'flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-2xl text-[11px] font-bold border border-white/10 bg-gray-900/50 text-gray-400 hover:text-white transition-all active:scale-95';
+      const inactCls = 'winter-choice-inactive flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-2xl text-[11px] font-bold transition-all active:scale-95';
       if (isAnon) {
         if (btnAnon) btnAnon.className = activeCls;
         if (btnVis) btnVis.className = inactCls;
@@ -3319,9 +3653,9 @@
         const btn = document.getElementById(`rank-tab-${p}`);
         if (btn) {
           if (p === period) {
-            btn.className = 'flex-1 py-1.5 rounded-xl text-xs font-black transition-all bg-amber-500 text-gray-950 shadow-sm';
+            btn.className = 'winter-hdr-stars flex-1 py-1.5 rounded-xl text-xs font-black transition-all';
           } else {
-            btn.className = 'flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-gray-400 hover:text-white';
+            btn.className = 'winter-hdr-inactive flex-1 py-1.5 rounded-xl text-xs font-bold transition-all';
           }
         }
       });
@@ -3451,9 +3785,9 @@
         const btn = document.getElementById(idMap[f]);
         if (btn) {
           if (f === filter) {
-            btn.className = 'h-9 px-3.5 rounded-xl text-xs font-bold transition-all bg-amber-500 text-gray-950 shadow-sm whitespace-nowrap inline-flex items-center justify-center shrink-0';
+            btn.className = 'winter-hdr-stars h-9 px-3.5 rounded-xl text-xs font-black transition-all whitespace-nowrap inline-flex items-center justify-center space-x-1 shrink-0';
           } else {
-            btn.className = 'h-9 px-3.5 rounded-xl text-xs font-bold transition-all glass-card text-gray-400 hover:text-white whitespace-nowrap inline-flex items-center justify-center shrink-0';
+            btn.className = 'h-9 px-3.5 rounded-xl text-xs font-bold transition-all glass-card text-gray-400 hover:text-white whitespace-nowrap inline-flex items-center justify-center space-x-1 shrink-0';
           }
         }
       });
@@ -3953,10 +4287,152 @@
       }, 4200);
     }
 
-    // ==================== MESH AMBIENT CANVAS ====================
+    // ==================== WINTER SNOWFALL ENGINE (60FPS, DARK & LIGHT ADAPTIVE, ALWAYS ON) ====================
     function initAmbientCanvas() {
       const canvas = document.getElementById('bg-canvas');
-      if (canvas) canvas.style.display = 'none';
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      canvas.style.display = 'block';
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const totalFlakes = width < 480 ? 34 : 46;
+      const flakes = [];
+
+      function createFlake(randomY) {
+        const depth = Math.random(); // 0 = distant soft bokeh, 1 = crisp foreground
+        const isCrystal = depth > 0.78 && Math.random() < 0.55;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+          r: isCrystal ? (2.6 + Math.random() * 2.0) : (1.1 + depth * 2.4),
+          vy: 16 + depth * 32 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 10,
+          swayAmp: 10 + Math.random() * 18,
+          swaySpeed: 0.6 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.24 + depth * 0.44,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.7,
+          crystal: isCrystal,
+          tint: Math.random() > 0.45 ? 1 : 0
+        };
+      }
+
+      for (let i = 0; i < totalFlakes; i++) {
+        flakes.push(createFlake(true));
+      }
+
+      function drawCrystal(x, y, r, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 0.9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let b = 0; b < 3; b++) {
+          const ang = (b * Math.PI) / 3;
+          const dx = Math.cos(ang) * r;
+          const dy = Math.sin(ang) * r;
+          ctx.moveTo(-dx, -dy);
+          ctx.lineTo(dx, dy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let lastTime = performance.now();
+      let rafId = null;
+
+      function render(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+        const darkNow = document.documentElement.classList.contains('dark');
+        const t = now * 0.001;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          if (!reducedMotion) {
+            f.y += f.vy * dt;
+            f.x += (f.vx + Math.sin(t * f.swaySpeed + f.phase) * f.swayAmp) * dt;
+            f.rot += f.rotSpeed * dt;
+
+            if (f.y > height + 16) {
+              flakes[i] = createFlake(false);
+              continue;
+            }
+            if (f.x < -16) f.x = width + 14;
+            else if (f.x > width + 16) f.x = -14;
+          }
+
+          if (f.crystal) {
+            const cColor = darkNow
+              ? (f.tint ? '#E0F2FE' : '#FFFFFF')
+              : (f.tint ? '#0284C7' : '#38BDF8');
+            drawCrystal(f.x, f.y, f.r, f.rot, cColor, darkNow ? f.alpha * 0.92 : f.alpha * 0.85);
+          } else {
+            if (darkNow) {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = f.tint
+                ? `rgba(224, 242, 254, ${(f.alpha * 0.85).toFixed(3)})`
+                : `rgba(255, 255, 255, ${(f.alpha * 0.82).toFixed(3)})`;
+              ctx.fill();
+            } else {
+              // Light Winter Mode: crisp glacier-blue core with pure snow highlight so flakes stay vividly visible
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r + 0.5, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${(f.alpha * 0.78).toFixed(3)})`;
+              ctx.fill();
+
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, Math.max(0.9, f.r * 0.78), 0, Math.PI * 2);
+              ctx.fillStyle = f.tint
+                ? `rgba(14, 165, 233, ${(f.alpha * 0.72).toFixed(3)})`
+                : `rgba(56, 189, 248, ${(f.alpha * 0.65).toFixed(3)})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        if (!reducedMotion && !document.hidden) {
+          rafId = requestAnimationFrame(render);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        } else if (!reducedMotion && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(render);
+        }
+      });
+
+      rafId = requestAnimationFrame(render);
     }
 
     // ==================== KUTIB OLISH VA YUKLANISH (WELCOME SPLASH LOADER) ====================
