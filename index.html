@@ -925,6 +925,113 @@
       color: #075985; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(125, 211, 252, 0.68);
     }
     @keyframes swRise { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* ===== PROMO BANNER, LIVE USERNAME CHECK, RECENT CHIPS, RECEIPT UPLOAD, SETTINGS ===== */
+    .promo-banner {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 12px;
+      padding: 10px 13px; border-radius: 15px; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+      color: #fef3c7; background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.42); backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+    html:not(.dark) .promo-banner {
+      color: #78350f; background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(224, 242, 254, 0.92));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .rec-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; margin-bottom: 4px;
+    }
+    .rec-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .rec-chip:active { transform: scale(0.95); }
+    .rec-chip:hover { border-color: var(--accent); }
+    .ucheck-pill {
+      display: flex; align-items: center; gap: 8px; margin-top: 7px; margin-bottom: 4px;
+      padding: 7px 11px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--muted);
+    }
+    .ucheck-pill.ok { border-color: rgba(34, 197, 94, 0.42); background: rgba(34, 197, 94, 0.10); color: var(--green); }
+    .ucheck-pill.err { border-color: rgba(239, 68, 68, 0.42); background: rgba(239, 68, 68, 0.10); color: var(--red); }
+    .ucheck-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(34, 197, 94, 0.5); }
+
+    /* Deposit Receipt Upload Zone */
+    .rcpt-upload-box {
+      margin-top: 12px; margin-bottom: 12px; padding: 12px; border-radius: 16px;
+      border: 1.5px dashed rgba(125, 211, 252, 0.45);
+      background: rgba(15, 38, 70, 0.35); text-align: left;
+    }
+    html:not(.dark) .rcpt-upload-box {
+      border-color: rgba(14, 165, 233, 0.45); background: rgba(240, 249, 255, 0.78);
+    }
+    .rcpt-upload-title { font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .rcpt-upload-sub { font-size: 11.2px; color: var(--muted); line-height: 1.42; margin-bottom: 10px; }
+    .rcpt-pick-btn {
+      width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--text); font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+    }
+    .rcpt-preview {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 9px;
+      border-radius: 12px; background: var(--card-soft); border: 1px solid var(--border);
+    }
+    .rcpt-thumb { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+    .rcpt-pdf-ic {
+      width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; background: rgba(239, 68, 68, 0.14); color: var(--red); flex-shrink: 0;
+    }
+    .rcpt-sent-pill {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; font-size: 12.2px; font-weight: 800;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold);
+    }
+
+    /* Profile Settings Switch Rows */
+    .set-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 2px; border-bottom: 1px solid var(--border);
+    }
+    .set-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .set-row:first-of-type { padding-top: 4px; }
+    .set-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .set-ic {
+      width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; background: var(--card-soft); border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .set-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .set-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .ios-switch {
+      position: relative; width: 46px; height: 26px; border-radius: 999px; border: none;
+      background: rgba(148, 163, 184, 0.35); cursor: pointer; flex-shrink: 0;
+      transition: background 0.2s ease; padding: 0;
+    }
+    .ios-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch.on { background: linear-gradient(135deg, #22c55e, #10b981); }
+    .ios-switch.on::after { transform: translateX(20px); }
+    .set-act-btn {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); font-size: 11.8px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .set-act-btn.done { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.14); color: var(--green); }
+    .ord-repeat-btn {
+      margin-left: 8px; padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.12); color: var(--accent); font-size: 11px; font-weight: 800;
+      cursor: pointer;
+    }
+    .tile-pop-tag {
+      position: absolute; top: -7px; right: 6px; padding: 2px 6px; border-radius: 999px;
+      font-size: 9px; font-weight: 900; letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -986,6 +1093,12 @@
   </header>
 
   <main class="container">
+    <!-- Admin Aksiya / E'lon Lentasi -->
+    <div id="promo-banner" class="promo-banner hidden">
+      <span style="font-size:16px;flex-shrink:0;">📣</span>
+      <span id="promo-banner-txt" style="flex:1;min-width:0;"></span>
+    </div>
+
     <!-- 2-Way Live Active Deposit Banner -->
     <div id="active-dep-banner" class="dep-banner hidden" onclick="switchNav('deposit')">
       <div class="dep-banner-left">
@@ -1028,9 +1141,13 @@
           <button id="stars-rec-self" class="opt-btn active" onclick="setRec('stars','self')">👤 O'zimga</button>
           <button id="stars-rec-other" class="opt-btn" onclick="setRec('stars','other')">🎁 Boshqaga</button>
         </div>
-        <div id="stars-other-box" class="inp-row hidden">
-          <input id="stars-user" class="inp" type="text" placeholder="@username kiriting" autocomplete="off" />
-          <button class="self-btn" onclick="pasteTo('stars-user')">📋</button>
+        <div id="stars-other-box" class="hidden">
+          <div class="inp-row">
+            <input id="stars-user" class="inp" type="text" placeholder="@username yoki t.me/username" autocomplete="off" oninput="onRecipientInput('stars')" />
+            <button class="self-btn" onclick="pasteTo('stars-user', 'stars')">📋</button>
+          </div>
+          <div id="stars-user-check" class="ucheck-pill hidden"></div>
+          <div id="stars-recent" class="rec-chips hidden"></div>
         </div>
 
         <div class="lbl-row">
@@ -1039,7 +1156,7 @@
         </div>
         <div class="grid-3" style="margin-bottom:10px;">
           <button class="tile active" data-stars="50" onclick="pickStars(50, this)"><div class="tile-main">50 ⭐️</div><div id="sp-50" class="tile-sub">-</div></button>
-          <button class="tile" data-stars="100" onclick="pickStars(100, this)"><div class="tile-main">100 ⭐️</div><div id="sp-100" class="tile-sub">-</div></button>
+          <button class="tile" style="position:relative;" data-stars="100" onclick="pickStars(100, this)"><span class="tile-pop-tag">🔥 TOP</span><div class="tile-main">100 ⭐️</div><div id="sp-100" class="tile-sub">-</div></button>
           <button class="tile" data-stars="250" onclick="pickStars(250, this)"><div class="tile-main">250 ⭐️</div><div id="sp-250" class="tile-sub">-</div></button>
           <button class="tile" data-stars="500" onclick="pickStars(500, this)"><div class="tile-main">500 ⭐️</div><div id="sp-500" class="tile-sub">-</div></button>
           <button class="tile" data-stars="1000" onclick="pickStars(1000, this)"><div class="tile-main">1,000 ⭐️</div><div id="sp-1000" class="tile-sub">-</div></button>
@@ -1062,9 +1179,13 @@
           <button id="prem-rec-self" class="opt-btn active" onclick="setRec('prem','self')">👤 O'zimga</button>
           <button id="prem-rec-other" class="opt-btn" onclick="setRec('prem','other')">🎁 Boshqaga</button>
         </div>
-        <div id="prem-other-box" class="inp-row hidden">
-          <input id="prem-user" class="inp" type="text" placeholder="@username kiriting" autocomplete="off" />
-          <button class="self-btn" onclick="pasteTo('prem-user')">📋</button>
+        <div id="prem-other-box" class="hidden">
+          <div class="inp-row">
+            <input id="prem-user" class="inp" type="text" placeholder="@username yoki t.me/username" autocomplete="off" oninput="onRecipientInput('prem')" />
+            <button class="self-btn" onclick="pasteTo('prem-user', 'prem')">📋</button>
+          </div>
+          <div id="prem-user-check" class="ucheck-pill hidden"></div>
+          <div id="prem-recent" class="rec-chips hidden"></div>
         </div>
 
         <div class="lbl-row">
@@ -1085,17 +1206,17 @@
         <button id="btn-buy-prem" class="btn btn-primary btn-snow btn-icicle" onclick="buyPremium()">💎 Premium sotib olish</button>
       </div>
 
-      <!-- 1C. GIFT (FREE BEAR VOUCHER SUPPORT) -->
+      <!-- 1C. GIFT (FREE BEAR VOUCHER & SWAP SUPPORT) -->
       <div id="sec-gift" class="card hidden">
-        <div id="free-bear-banner" class="free-bear-banner hidden" onclick="selectFreeBearGift()">
+        <div id="free-bear-banner" class="free-bear-banner hidden" onclick="handleFreeBearBannerClick()">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
             <span style="font-size:26px;">🧸</span>
             <div style="min-width:0;">
               <div id="free-bear-title" style="font-size:13px;font-weight:800;color:var(--text);">Sizda 1 ta tekin Ayiqcha bor!</div>
-              <div style="font-size:11px;color:var(--green);font-weight:700;">Omad Barabani sovrini · Kimga yuborishni tanlang</div>
+              <div id="free-bear-sub" style="font-size:11px;color:var(--green);font-weight:700;">Omad Barabani sovrini · Kimga yuborishni tanlang</div>
             </div>
           </div>
-          <span style="font-size:11px;font-weight:800;padding:5px 9px;border-radius:9px;background:var(--green-bright);color:#fff;white-space:nowrap;">Tanlash</span>
+          <span id="free-bear-cta" style="font-size:11px;font-weight:800;padding:5px 9px;border-radius:9px;background:var(--green-bright);color:#fff;white-space:nowrap;">Tanlash</span>
         </div>
 
         <div class="lbl">Qabul qiluvchi</div>
@@ -1103,9 +1224,13 @@
           <button id="gift-rec-self" class="opt-btn active" onclick="setRec('gift','self')">👤 O'zimga</button>
           <button id="gift-rec-other" class="opt-btn" onclick="setRec('gift','other')">🎁 Boshqaga</button>
         </div>
-        <div id="gift-other-box" class="inp-row hidden">
-          <input id="gift-user" class="inp" type="text" placeholder="@username kiriting" autocomplete="off" />
-          <button class="self-btn" onclick="pasteTo('gift-user')">📋</button>
+        <div id="gift-other-box" class="hidden">
+          <div class="inp-row">
+            <input id="gift-user" class="inp" type="text" placeholder="@username yoki t.me/username" autocomplete="off" oninput="onRecipientInput('gift')" />
+            <button class="self-btn" onclick="pasteTo('gift-user', 'gift')">📋</button>
+          </div>
+          <div id="gift-user-check" class="ucheck-pill hidden"></div>
+          <div id="gift-recent" class="rec-chips hidden"></div>
         </div>
 
         <div class="lbl-row">
@@ -1276,6 +1401,40 @@
             <span class="ping-dot"></span>
             <span id="dep-status-txt">To'lov kutilmoqda...</span>
           </div>
+
+          <!-- Chek yuklash (Rasm / PDF · max 5 MB) — Bot va WebApp da bir xil qoida -->
+          <div id="dep-rcpt-box" class="rcpt-upload-box">
+            <div class="rcpt-upload-title">
+              <span>📎 To'lov chekini yuborish</span>
+              <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Rasm / PDF · max 5 MB</span>
+            </div>
+            <div class="rcpt-upload-sub">
+              Aniq unikal summani o'tkazsangiz, balans <b>1 daqiqada avtomatik</b> tushadi.
+              Adashib boshqa summa o'tkazgan bo'lsangiz — chek rasmi yoki PDF yuklab tasdiqlating:
+            </div>
+            <input id="dep-rcpt-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" onchange="onReceiptFilePicked(this)" />
+            <div id="dep-rcpt-form">
+              <div id="dep-rcpt-preview" class="rcpt-preview hidden">
+                <img id="dep-rcpt-thumb" class="rcpt-thumb hidden" alt="Chek" />
+                <div id="dep-rcpt-pdf-ic" class="rcpt-pdf-ic hidden">📄</div>
+                <div style="min-width:0;flex:1;">
+                  <div id="dep-rcpt-fname" style="font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">chek.jpg</div>
+                  <div id="dep-rcpt-fsize" style="font-size:10.8px;color:var(--muted);">0 KB</div>
+                </div>
+                <button class="icon-btn" style="width:30px;height:30px;font-size:12px;" onclick="clearSelectedReceiptFile()" aria-label="O'chirish">✕</button>
+              </div>
+              <button id="btn-pick-rcpt" class="rcpt-pick-btn" onclick="document.getElementById('dep-rcpt-input').click()">
+                <span>📎 Chek tanlash (Rasm yoki PDF)</span>
+              </button>
+              <button id="btn-send-rcpt" class="btn btn-emerald btn-snow hidden" style="margin-top:8px;height:44px;font-size:13px;" onclick="submitDepositReceipt()">
+                ✅ To'lov qildim (Chekni yuborish)
+              </button>
+            </div>
+            <div id="dep-rcpt-sent" class="rcpt-sent-pill hidden">
+              <span>🕒</span>
+              <span>Chekingiz adminga yuborildi — tekshiruv kutilmoqda...</span>
+            </div>
+          </div>
         </div>
 
         <button class="btn btn-danger" onclick="cancelDeposit()">❌ Chekni bekor qilish</button>
@@ -1289,11 +1448,48 @@
         <div style="min-width:0;flex:1;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span id="prof-user-name" style="font-size:15.5px;font-weight:800;color:var(--text);">Mijoz</span>
-            <span id="prof-level" class="lvl-pill">Bronze 🥉</span>
           </div>
           <div id="prof-user-sub" style="font-size:12px;color:var(--muted);margin-top:2px;">Shaxsiy kabinet</div>
         </div>
         <button class="self-btn" style="height:34px;padding:0 11px;font-size:12px;" onclick="copyText(String(state.userId), 'ID nusxalandi!')">ID</button>
+      </div>
+
+      <!-- Ilova Sozlamalari (Ovoz, Vibratsiya, Ekranga Ilova) -->
+      <div class="card">
+        <div class="lbl-row" style="margin-bottom:4px;">
+          <span class="lbl">⚙️ Ilova sozlamalari</span>
+          <span class="rate-pill">Qulayliklar</span>
+        </div>
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ic">🔊</div>
+            <div style="min-width:0;">
+              <div class="set-title">Tugma ovozi</div>
+              <div class="set-sub">Bosganda yoqimli yumshoq ovoz</div>
+            </div>
+          </div>
+          <button id="sw-sound" class="ios-switch on" role="switch" aria-checked="true" onclick="toggleSoundSetting()"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ic">📳</div>
+            <div style="min-width:0;">
+              <div class="set-title">Vibratsiya (Haptic)</div>
+              <div class="set-sub">Tugma va tasdiq sezgirligi</div>
+            </div>
+          </div>
+          <button id="sw-haptic" class="ios-switch on" role="switch" aria-checked="true" onclick="toggleHapticSetting()"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ic">📲</div>
+            <div style="min-width:0;">
+              <div class="set-title">Ekranga ilova qo'shish</div>
+              <div id="hs-sub" class="set-sub">Android va iOS bosh ekraniga yorliq</div>
+            </div>
+          </div>
+          <button id="btn-homescreen" class="set-act-btn" onclick="addAppToHomeScreen()">📲 Qo'shish</button>
+        </div>
       </div>
 
       <!-- Omad Barabani & Tekin Ayiqcha Kartasi -->
@@ -1462,9 +1658,60 @@
         <div class="kv"><span>Sana</span><span id="rcpt-dt">-</span></div>
         <div class="kv"><span>Summa</span><span id="rcpt-amt" style="color:var(--green);">-</span></div>
       </div>
-      <div class="grid-2">
-        <button class="btn btn-soft" onclick="shareReceiptTelegram()">✈️ Ulashish</button>
-        <button class="btn btn-primary btn-snow btn-icicle" onclick="downloadReceiptPNG()">📥 PNG yuklash</button>
+      <div>
+        <button class="btn btn-primary btn-snow btn-icicle" onclick="downloadReceiptPNG()">📥 PNG chek yuklash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEKIN AYIQCHANI ALMASHTIRISH ==================== -->
+  <div id="bear-swap-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBearSwapModal()">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-hdr">
+        <div class="modal-title">🧸 Tekin Ayiqcha sovrini</div>
+        <button class="icon-btn" onclick="closeBearSwapModal()" aria-label="Yopish">✕</button>
+      </div>
+      <div class="card-soft" style="font-size:12.5px;color:var(--muted);line-height:1.52;margin-bottom:14px;">
+        Sizda <b id="bsm-count" style="color:var(--green);">1 ta tekin Ayiqcha</b> sovrini saqlanib turibdi.<br/><br/>
+        Hozirda Telegram 15 ⭐️ Ayiqchani vaqtincha sotuvdan olib tashlagan — u qaytganda Ayiqchangizni tekin yuborishingiz mumkin.<br/><br/>
+        <span id="bsm-offer-txt">Xohlasangiz, Ayiqcha o'rniga hoziroq <b style="color:var(--text);">💝 Yurakchani (15 ⭐️)</b> tekin tanlab yuborishingiz mumkin!</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="bsm-swap-btn" class="btn btn-emerald btn-snow btn-icicle" onclick="chooseSwapBearToHeart()">💝 Ayiqcha o'rniga Yurakchani olish (Tekin)</button>
+        <button class="btn btn-soft" onclick="closeBearSwapModal()">⏳ Ayiqcha qaytishini kutish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ANDROID / iOS EKRANGA QO'SHISH QO'LLANMASI ==================== -->
+  <div id="homescreen-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeHomeScreenModal()">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-hdr">
+        <div class="modal-title">📲 Ekranga ilova qilib qo'shish</div>
+        <button class="icon-btn" onclick="closeHomeScreenModal()" aria-label="Yopish">✕</button>
+      </div>
+      <div class="card-soft" style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
+        <b style="color:var(--text);">Android va iOS (Telegram):</b><br/>
+        1. Ilovaning tepa o'ng burchagidagi <b style="color:var(--text);">⋮</b> (yoki <b style="color:var(--text);">⋯</b>) menyusini bosing.<br/>
+        2. <b style="color:var(--accent);">"Bosh ekranga qo'shish"</b> (<i>Add to Home Screen</i>) bandini tanlang.<br/>
+        3. Tasdiqlang — <b>Sahiy Stars</b> telefoningiz ekranida alohida ilova bo'lib paydo bo'ladi!
+      </div>
+      <button class="btn btn-primary" onclick="closeHomeScreenModal()">Tushunarli ✅</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XARID MUVAFFAQIYATLI + BARABAN TEZKOR TUGMA ==================== -->
+  <div id="purchase-ok-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePurchaseOkModal()">
+    <div class="modal-sheet" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div style="font-size:44px;margin-bottom:6px;">🎉</div>
+      <div style="font-size:17px;font-weight:900;color:var(--text);margin-bottom:6px;">Buyurtma qabul qilindi!</div>
+      <div id="pok-msg" style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:14px;">Xaridingiz bir necha soniyada yetkaziladi.</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="pok-wheel-btn" class="btn btn-gold btn-snow btn-icicle hidden" onclick="closePurchaseOkModal(); openWheelModal();">🎡 Omad Barabanini aylantirish</button>
+        <button class="btn btn-soft" onclick="closePurchaseOkModal()">Yopish</button>
       </div>
     </div>
   </div>
@@ -1491,6 +1738,17 @@
       stats: { level: 'Bronze', orders_count: 0, total_spent: 0 },
       orders: [],
       gifts: [],
+      has15Bear: false,
+      bearSwapGift: null,
+      giftBearSwapMode: false,
+      recentRecipients: [],
+      promoBanner: { enabled: false, text: '' },
+      ucheckState: { stars: null, prem: null, gift: null },
+      ucheckTimers: {},
+      selectedReceiptFile: null,
+      soundEnabled: localStorage.getItem('sahiy_sound') !== 'off',
+      hapticEnabled: localStorage.getItem('sahiy_haptic') !== 'off',
+      homeScreenStatus: 'unknown',
       recMode: { stars: 'self', prem: 'self', gift: 'self' },
       selectedStars: 50,
       selectedPremMonths: 3,
@@ -1522,12 +1780,153 @@
       if (s.startsWith('5')) return 'MASTERCARD';
       return 'HUMO / UZCARD';
     }
-    function haptic(type = 'light') {
+    /* ==================== SOFT WEB AUDIO SYNTH + HAPTIC + SETTINGS ==================== */
+    let _audioCtx = null;
+    function _getAudioCtx() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!_audioCtx) _audioCtx = new AC();
+        if (_audioCtx.state === 'suspended') _audioCtx.resume().catch(() => {});
+        return _audioCtx;
+      } catch (e) { return null; }
+    }
+    function playUiSound(kind = 'tap') {
+      if (!state.soundEnabled) return;
+      const ctx = _getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const playTone = (freq, startOffset, dur, gainPeak, type = 'sine', endFreq = null) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + dur);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.01);
+        };
+        if (kind === 'success') {
+          playTone(587.3, 0, 0.11, 0.065, 'sine');
+          playTone(880.0, 0.09, 0.19, 0.075, 'triangle');
+        } else if (kind === 'win') {
+          playTone(523.25, 0, 0.10, 0.06, 'triangle');
+          playTone(659.25, 0.08, 0.10, 0.065, 'triangle');
+          playTone(783.99, 0.16, 0.12, 0.07, 'triangle');
+          playTone(1046.5, 0.25, 0.24, 0.08, 'sine');
+        } else if (kind === 'error') {
+          playTone(260, 0, 0.12, 0.055, 'sine', 180);
+        } else if (kind === 'medium') {
+          playTone(520, 0, 0.045, 0.045, 'sine', 340);
+        } else {
+          // Yumshoq iOS uslubidagi yoqimli qisqa click
+          playTone(680, 0, 0.032, 0.035, 'sine', 420);
+        }
+      } catch (e) {}
+    }
+    function haptic(type = 'light', silentSound = false) {
+      if (!silentSound) {
+        if (type === 'success') playUiSound('success');
+        else if (type === 'error' || type === 'warning') playUiSound('error');
+        else if (type === 'medium') playUiSound('medium');
+        else playUiSound('tap');
+      }
+      if (!state.hapticEnabled) return;
       try {
         if (!tg?.HapticFeedback) return;
         if (type === 'success' || type === 'warning' || type === 'error') tg.HapticFeedback.notificationOccurred(type);
         else tg.HapticFeedback.impactOccurred(type);
       } catch (e) {}
+    }
+    function renderSettingsUI() {
+      const sBtn = document.getElementById('sw-sound');
+      const hBtn = document.getElementById('sw-haptic');
+      if (sBtn) { sBtn.classList.toggle('on', state.soundEnabled); sBtn.setAttribute('aria-checked', String(state.soundEnabled)); }
+      if (hBtn) { hBtn.classList.toggle('on', state.hapticEnabled); hBtn.setAttribute('aria-checked', String(state.hapticEnabled)); }
+      const hsBtn = document.getElementById('btn-homescreen');
+      const hsSub = document.getElementById('hs-sub');
+      if (hsBtn) {
+        if (state.homeScreenStatus === 'added') {
+          hsBtn.className = 'set-act-btn done';
+          hsBtn.innerText = '✅ Qo\'shilgan';
+          if (hsSub) hsSub.innerText = 'Telefon ekraniga muvaffaqiyatli qo\'shilgan';
+        } else {
+          hsBtn.className = 'set-act-btn';
+          hsBtn.innerText = '📲 Qo\'shish';
+          if (hsSub) hsSub.innerText = 'Android va iOS bosh ekraniga yorliq';
+        }
+      }
+    }
+    function toggleSoundSetting() {
+      state.soundEnabled = !state.soundEnabled;
+      localStorage.setItem('sahiy_sound', state.soundEnabled ? 'on' : 'off');
+      renderSettingsUI();
+      if (state.soundEnabled) playUiSound('success');
+      if (state.hapticEnabled && tg?.HapticFeedback) try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
+      showToast(state.soundEnabled ? '🔊 Tugma ovozi yoqildi' : '🔇 Tugma ovozi o\'chirildi');
+    }
+    function toggleHapticSetting() {
+      state.hapticEnabled = !state.hapticEnabled;
+      localStorage.setItem('sahiy_haptic', state.hapticEnabled ? 'on' : 'off');
+      renderSettingsUI();
+      haptic('medium');
+      showToast(state.hapticEnabled ? '📳 Vibratsiya yoqildi' : 'Vibratsiya o\'chirildi');
+    }
+    function initHomeScreenStatus() {
+      try {
+        if (tg && typeof tg.checkHomeScreenStatus === 'function') {
+          tg.checkHomeScreenStatus((st) => {
+            state.homeScreenStatus = st || 'unknown';
+            renderSettingsUI();
+          });
+        }
+        if (tg && typeof tg.onEvent === 'function') {
+          tg.onEvent('homeScreenAdded', () => {
+            state.homeScreenStatus = 'added';
+            renderSettingsUI();
+            haptic('success');
+            showToast('✅ Sahiy Stars bosh ekranga qo\'shildi!');
+          });
+        }
+      } catch (e) {}
+    }
+    function addAppToHomeScreen() {
+      haptic('medium');
+      if (state.homeScreenStatus === 'added') {
+        showToast('✅ Ilova allaqachon ekraningizga qo\'shilgan!');
+        return;
+      }
+      try {
+        if (tg && typeof tg.addToHomeScreen === 'function' && state.homeScreenStatus !== 'unsupported') {
+          tg.addToHomeScreen();
+          return;
+        }
+      } catch (e) {}
+      document.getElementById('homescreen-modal')?.classList.remove('hidden');
+    }
+    function closeHomeScreenModal() {
+      document.getElementById('homescreen-modal')?.classList.add('hidden');
+    }
+    function closePurchaseOkModal() {
+      document.getElementById('purchase-ok-modal')?.classList.add('hidden');
+    }
+    function normalizeUsernameJS(raw) {
+      let s = String(raw || '').trim().split(/\s+/)[0] || '';
+      if (/t\.me\/|telegram\.me\/|telegram\.dog\//i.test(s)) {
+        if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+        try {
+          const u = new URL(s);
+          const seg = (u.pathname || '').split('/').filter(Boolean)[0] || '';
+          if (!seg || seg.startsWith('+') || /^(joinchat|addstickers|c|s|share)$/i.test(seg)) return '';
+          s = seg;
+        } catch (e) {}
+      }
+      return s.replace(/^@+/, '').replace(/[\/.,;:!?]+$/, '').trim();
     }
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1548,14 +1947,15 @@
         document.body.removeChild(ta);
       }
     }
-    async function pasteTo(id) {
+    async function pasteTo(id, scope) {
       haptic('light');
       try {
         const txt = await navigator.clipboard.readText();
-        const clean = (txt || '').trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, '');
-        if (clean) {
+        const clean = normalizeUsernameJS(txt);
+        if (clean && /^[a-zA-Z0-9_]{3,32}$/.test(clean)) {
           document.getElementById(id).value = '@' + clean;
           showToast('Username qo\'yildi!');
+          if (scope) onRecipientInput(scope, true);
         } else {
           showToast('Qo\'lda kiriting');
         }
@@ -2108,11 +2508,108 @@
       document.getElementById(`${scope}-rec-self`)?.classList.toggle('active', mode === 'self');
       document.getElementById(`${scope}-rec-other`)?.classList.toggle('active', mode === 'other');
       document.getElementById(`${scope}-other-box`)?.classList.toggle('hidden', mode !== 'other');
+      renderRecentRecipients(scope);
       if (mode === 'other') setTimeout(() => document.getElementById(`${scope}-user`)?.focus(), 100);
     }
+    function renderRecentRecipients(scope) {
+      const box = document.getElementById(`${scope}-recent`);
+      if (!box) return;
+      const own = (state.username || '').toLowerCase();
+      const list = (state.recentRecipients || []).filter(u => u && u.toLowerCase() !== own).slice(0, 3);
+      if (!list.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = list.map(u => {
+        const safe = escapeHtml(u);
+        return `<button type="button" class="rec-chip" onclick="pickRecentRecipient('${scope}', '${safe}')">🕒 @${safe}</button>`;
+      }).join('');
+    }
+    function pickRecentRecipient(scope, uname) {
+      haptic('light');
+      const inp = document.getElementById(`${scope}-user`);
+      if (inp) inp.value = '@' + uname;
+      onRecipientInput(scope, true);
+    }
+    function onRecipientInput(scope, immediate = false) {
+      const inp = document.getElementById(`${scope}-user`);
+      const pill = document.getElementById(`${scope}-user-check`);
+      if (!inp || !pill) return;
+      const raw = inp.value || '';
+      const clean = normalizeUsernameJS(raw);
+      // Agar t.me/... link tashlangan bo'lsa avtomatik chiroyli @username ga tozalaymiz
+      if (/t\.me\/|telegram\.me\//i.test(raw) && clean) {
+        inp.value = '@' + clean;
+      }
+      clearTimeout(state.ucheckTimers[scope]);
+      state.ucheckState[scope] = null;
+      if (!clean) {
+        pill.className = 'ucheck-pill hidden';
+        pill.innerHTML = '';
+        return;
+      }
+      if (!/^[a-zA-Z0-9_]{3,32}$/.test(clean)) {
+        pill.className = 'ucheck-pill err';
+        pill.innerHTML = '❌ Noto\'g\'ri username formati';
+        state.ucheckState[scope] = { valid: false, username: clean, error: 'Noto\'g\'ri username formati' };
+        return;
+      }
+      if (/bot$/i.test(clean)) {
+        pill.className = 'ucheck-pill err';
+        pill.innerHTML = '❌ Botga emas, shaxsiy @username ga yuboring';
+        state.ucheckState[scope] = { valid: false, username: clean, error: 'Bot username\'iga yuborib bo\'lmaydi' };
+        return;
+      }
+      pill.className = 'ucheck-pill';
+      pill.innerHTML = `⏳ @${escapeHtml(clean)} tekshirilmoqda...`;
+      state.ucheckTimers[scope] = setTimeout(() => verifyRecipientLive(scope, clean), immediate ? 40 : 420);
+    }
+    async function verifyRecipientLive(scope, clean) {
+      const pill = document.getElementById(`${scope}-user-check`);
+      if (!pill) return;
+      const api = await ensureApiUrl();
+      if (!api) { pill.className = 'ucheck-pill hidden'; return; }
+      try {
+        const r = await apiFetch(`${api}/api/check_username?username=${encodeURIComponent(clean)}`, { cache: 'no-store' });
+        const d = await r.json();
+        // Foydalanuvchi shu vaqt ichida boshqa nom yozib ulgurgan bo'lsa eskisini e'tiborsiz qoldiramiz
+        const curClean = normalizeUsernameJS(document.getElementById(`${scope}-user`)?.value || '');
+        if (curClean.toLowerCase() !== clean.toLowerCase()) return;
+        state.ucheckState[scope] = d;
+        if (d && d.valid === false) {
+          pill.className = 'ucheck-pill err';
+          pill.innerHTML = `❌ ${escapeHtml(d.error || 'Foydalanuvchi topilmadi')}`;
+        } else if (d && d.exists === true) {
+          const av = d.photo_url ? `<img class="ucheck-av" src="${escapeHtml(d.photo_url)}" onerror="this.remove()" />` : '';
+          const dname = d.display_name ? `${escapeHtml(d.display_name)} (@${escapeHtml(clean)})` : `@${escapeHtml(clean)}`;
+          pill.className = 'ucheck-pill ok';
+          pill.innerHTML = `${av}<span>✅ Topildi: ${dname}</span>`;
+        } else {
+          pill.className = 'ucheck-pill hidden';
+        }
+      } catch (e) {
+        pill.className = 'ucheck-pill hidden';
+      }
+    }
     function getTargetUsername(scope) {
-      if (state.recMode[scope] === 'self') return (state.username || '').replace(/^@/, '').trim();
-      return (document.getElementById(`${scope}-user`)?.value || '').replace(/^@/, '').trim();
+      if (state.recMode[scope] === 'self') return normalizeUsernameJS(state.username || '');
+      return normalizeUsernameJS(document.getElementById(`${scope}-user`)?.value || '');
+    }
+    function checkVerifiedRecipientError(scope, target) {
+      if (state.recMode[scope] === 'self') return '';
+      const st = state.ucheckState[scope];
+      if (st && st.username && st.username.toLowerCase() === target.toLowerCase() && st.valid === false) {
+        return st.error || 'Bunday Telegram foydalanuvchi topilmadi';
+      }
+      return '';
+    }
+    function formatTargetConfirmDisplay(scope, target) {
+      if (state.recMode[scope] === 'self') {
+        return state.firstName ? `${state.firstName} (@${target})` : '@' + target;
+      }
+      const st = state.ucheckState[scope];
+      if (st && st.exists === true && st.display_name && st.username && st.username.toLowerCase() === target.toLowerCase()) {
+        return `${st.display_name} (@${target})`;
+      }
+      return '@' + target;
     }
 
     /* ==================== STARS ==================== */
@@ -2144,10 +2641,12 @@
         if (state.recMode.stars === 'self') setRec('stars', 'other');
         return showToast('To\'g\'ri Telegram @username kiriting');
       }
+      const vErr = checkVerifiedRecipientError('stars', target);
+      if (vErr) { haptic('error'); return showToast(vErr); }
       openConfirmModal({
         type: 'stars',
         service: `⭐️ ${qty.toLocaleString('uz-UZ')} Stars`,
-        target: '@' + target,
+        target: formatTargetConfirmDisplay('stars', target),
         price: cost,
         payload: { stars: qty, target_username: target }
       });
@@ -2179,19 +2678,31 @@
         if (state.recMode.prem === 'self') setRec('prem', 'other');
         return showToast('To\'g\'ri Telegram @username kiriting');
       }
+      const vErr = checkVerifiedRecipientError('prem', target);
+      if (vErr) { haptic('error'); return showToast(vErr); }
       openConfirmModal({
         type: 'premium',
         service: `💎 ${m} oylik Telegram Premium`,
-        target: '@' + target,
+        target: formatTargetConfirmDisplay('prem', target),
         price: cost,
         payload: { months: m, target_username: target }
       });
     }
 
-    /* ==================== GIFTS & FREE BEAR VOUCHER ==================== */
+    /* ==================== GIFTS & FREE BEAR VOUCHER + SWAP ==================== */
     function isGiftFreeForUser(g) {
       if (!g || state.freeBears <= 0) return false;
-      return Boolean(g.is_free_bear || String(g.id) === '5170233102089322756' || (g.emoji === '🧸' && Number(g.stars) === 15));
+      // 1) Haqiqiy 15 ⭐️ Ayiqcha (50 ⭐️ Ayiqcha HECH QACHON tekin emas!)
+      const isTrue15Bear = Boolean(g.is_free_bear || String(g.id) === '5170233102089322756' || (g.emoji === '🧸' && Number(g.stars) === 15));
+      if (isTrue15Bear) return true;
+      // 2) Mijoz o'zi Ayiqcha o'rniga 15 ⭐️ Yurakchani tanlagan bo'lsa
+      if (state.giftBearSwapMode && !state.has15Bear && state.bearSwapGift && String(g.id) === String(state.bearSwapGift.id)) {
+        return true;
+      }
+      return false;
+    }
+    function isGiftBearSwapActive(g) {
+      return Boolean(g && state.freeBears > 0 && state.giftBearSwapMode && !state.has15Bear && state.bearSwapGift && String(g.id) === String(state.bearSwapGift.id));
     }
     function setGiftAnon(isAnon) {
       haptic('light');
@@ -2213,6 +2724,9 @@
         const d = await r.json();
         if (d && d.success && Array.isArray(d.gifts)) {
           state.gifts = d.gifts;
+          state.has15Bear = Boolean(d.has_15_bear);
+          state.bearSwapGift = d.bear_swap_gift || null;
+          if (state.has15Bear) state.giftBearSwapMode = false;
           if (!state.selectedGift || !d.gifts.some(x => String(x.id) === String(state.selectedGift.id))) {
             const freeBear = d.gifts.find(x => isGiftFreeForUser(x));
             state.selectedGift = freeBear || d.gifts[0] || null;
@@ -2229,7 +2743,21 @@
       if (banner) {
         banner.classList.toggle('hidden', state.freeBears <= 0);
         const bt = document.getElementById('free-bear-title');
+        const bs = document.getElementById('free-bear-sub');
+        const bc = document.getElementById('free-bear-cta');
         if (bt) bt.innerText = `Sizda ${state.freeBears} ta tekin Ayiqcha bor!`;
+        if (!state.has15Bear) {
+          if (state.giftBearSwapMode && state.bearSwapGift) {
+            if (bs) bs.innerText = `Almashtirish faol: ${state.bearSwapGift.emoji || '💝'} ${state.bearSwapGift.title || 'Yurakcha'} tekin tanlandi`;
+            if (bc) bc.innerText = 'O\'zgartirish';
+          } else {
+            if (bs) bs.innerText = '15 ⭐️ Ayiqcha vaqtincha yo\'q · Yurakchaga almashtirish mumkin';
+            if (bc) bc.innerText = 'Almashtirish';
+          }
+        } else {
+          if (bs) bs.innerText = 'Omad Barabani sovrini · Kimga yuborishni tanlang';
+          if (bc) bc.innerText = 'Tanlash';
+        }
       }
       if (!grid) return;
       if (!state.gifts.length) {
@@ -2240,6 +2768,7 @@
       state.gifts.forEach(g => {
         const sel = state.selectedGift && String(state.selectedGift.id) === String(g.id);
         const isFree = isGiftFreeForUser(g);
+        const isSwap = isGiftBearSwapActive(g);
         const em = escapeHtml(g.emoji || '🎁');
         const title = escapeHtml(g.title || 'Gift');
         const safeId = escapeHtml(String(g.id)).replace(/[^a-zA-Z0-9_-]/g, '');
@@ -2248,7 +2777,7 @@
           ? `<img class="gift-img" src="${escapeHtml(state.apiUrl)}${validImg}" alt="${em}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="gift-em hidden">${em}</div>`
           : `<div class="gift-em">${em}</div>`;
         const topPill = isFree
-          ? `<span class="gift-free-pill">🎁 ${state.freeBears} ta tekin</span>`
+          ? `<span class="gift-free-pill">${isSwap ? '🔄 Tekin (Ayiqcha)' : `🎁 ${state.freeBears} ta tekin`}</span>`
           : (g.is_limited ? `<span class="gift-ltd-pill">${g.remaining_count != null ? Number(g.remaining_count) + ' ta' : 'LTD'}</span>` : '');
         const priceHtml = isFree
           ? `<div class="gift-price free">TEKIN</div><div class="gift-old-price">${fmtSum(g.price_uzs)}</div>`
@@ -2268,22 +2797,76 @@
     function pickGift(id) {
       haptic('light');
       const g = state.gifts.find(x => String(x.id) === String(id));
-      if (g) { state.selectedGift = g; renderGifts(); }
+      if (g) {
+        // Agar foydalanuvchi boshqa pullik giftni (masalan 50 ⭐️ Ayiqchani) bossa swap rejimini o'chiramiz
+        if (state.giftBearSwapMode && (!state.bearSwapGift || String(g.id) !== String(state.bearSwapGift.id))) {
+          state.giftBearSwapMode = false;
+        }
+        state.selectedGift = g;
+        renderGifts();
+      }
+    }
+    function openBearSwapModal() {
+      haptic('medium');
+      document.getElementById('bsm-count').innerText = `${state.freeBears} ta tekin Ayiqcha`;
+      const sub = state.bearSwapGift;
+      const swapBtn = document.getElementById('bsm-swap-btn');
+      const offerTxt = document.getElementById('bsm-offer-txt');
+      if (sub) {
+        const subLbl = `${sub.emoji || '💝'} ${sub.title || 'Yurakcha'}`;
+        if (offerTxt) offerTxt.innerHTML = `Xohlasangiz, Ayiqcha o'rniga hoziroq <b style="color:var(--text);">${escapeHtml(subLbl)} (${Number(sub.stars || 15)} ⭐️)</b> sovg'asini <b>TEKIN</b> tanlab yuborishingiz mumkin!`;
+        if (swapBtn) {
+          swapBtn.classList.remove('hidden');
+          swapBtn.innerText = `${sub.emoji || '💝'} Ayiqcha o'rniga ${sub.title || 'Yurakcha'} olish (Tekin)`;
+        }
+      } else {
+        if (offerTxt) offerTxt.innerText = 'Hozircha 15 ⭐️ lik muqobil sovg\'a ham mavjud emas — sovriningiz saqlanib turadi.';
+        if (swapBtn) swapBtn.classList.add('hidden');
+      }
+      document.getElementById('bear-swap-modal')?.classList.remove('hidden');
+    }
+    function closeBearSwapModal() {
+      document.getElementById('bear-swap-modal')?.classList.add('hidden');
+    }
+    function chooseSwapBearToHeart() {
+      if (!state.bearSwapGift || state.freeBears <= 0) { closeBearSwapModal(); return; }
+      haptic('success');
+      state.giftBearSwapMode = true;
+      state.selectedGift = state.bearSwapGift;
+      closeBearSwapModal();
+      switchNav('shop');
+      switchProduct('gift');
+      renderGifts();
+      showToast(`${state.bearSwapGift.emoji || '💝'} ${state.bearSwapGift.title || 'Yurakcha'} tekin tanlandi! Kimga yuborishni kiriting.`);
+    }
+    function handleFreeBearBannerClick() {
+      if (state.freeBears <= 0) return;
+      if (state.has15Bear) {
+        selectFreeBearGift();
+      } else {
+        openBearSwapModal();
+      }
     }
     function selectFreeBearGift() {
       haptic('medium');
-      const b = state.gifts.find(x => isGiftFreeForUser(x));
+      const b = state.gifts.find(x => Boolean(x.is_free_bear || String(x.id) === '5170233102089322756' || (x.emoji === '🧸' && Number(x.stars) === 15)));
       if (b) {
+        state.giftBearSwapMode = false;
         state.selectedGift = b;
         renderGifts();
         showToast('🧸 Tekin Ayiqcha tanlandi! Qabul qiluvchini kiriting.');
+      } else {
+        openBearSwapModal();
       }
     }
     function goToFreeBear() {
       closeWheelModal();
       switchNav('shop');
       switchProduct('gift');
-      loadGifts(false).then(() => selectFreeBearGift());
+      loadGifts(false).then(() => {
+        if (state.has15Bear) selectFreeBearGift();
+        else openBearSwapModal();
+      });
     }
     function renderGiftSummary() {
       const g = state.selectedGift;
@@ -2297,9 +2880,12 @@
         return;
       }
       if (isGiftFreeForUser(g)) {
+        const isSwap = isGiftBearSwapActive(g);
         tot.innerHTML = '<span style="color:var(--green);">TEKIN (0 so\'m)</span>';
         btn.className = 'btn btn-emerald btn-snow btn-icicle';
-        btn.innerText = '🧸 Tekin Ayiqchani yuborish';
+        btn.innerText = isSwap
+          ? `${g.emoji || '💝'} Tekin ${g.title || 'Yurakcha'} yuborish (Ayiqcha o'rniga)`
+          : '🧸 Tekin Ayiqchani yuborish';
       } else {
         const price = Number(g.price_uzs || 0);
         tot.innerText = fmtSum(price);
@@ -2308,7 +2894,7 @@
           btn.innerText = `🎁 Yuborish (${fmtSum(price)})`;
         } else {
           btn.className = 'btn btn-emerald btn-snow btn-icicle';
-          btn.innerText = `💳 Balansni to'ldirish (+${fmtSum(price - state.balance)})`;
+          btn.innerText = `💳 Yetishmayotgan ${fmtSum(price - state.balance)} ni to'ldirish`;
         }
       }
     }
@@ -2316,6 +2902,7 @@
       const g = state.selectedGift;
       if (!g) return showToast('Avval sovg\'ani tanlang');
       const isFree = isGiftFreeForUser(g);
+      const isSwap = isGiftBearSwapActive(g);
       const price = isFree ? 0 : Number(g.price_uzs || 0);
       if (!isFree && state.balance < price) {
         goDepositMissing(price - state.balance);
@@ -2326,16 +2913,26 @@
         if (state.recMode.gift === 'self') setRec('gift', 'other');
         return showToast('To\'g\'ri Telegram @username kiriting');
       }
+      const vErr = checkVerifiedRecipientError('gift', target);
+      if (vErr) { haptic('error'); return showToast(vErr); }
       const msgTxt = (document.getElementById('gift-msg')?.value || '').trim().slice(0, 128);
       openConfirmModal({
         type: 'gift',
         service: `${g.emoji || '🎁'} ${g.title || 'Gift'} (${state.giftHideName ? 'Anonim 🎭' : 'Ochiq 👤'})`,
-        target: '@' + target,
+        target: formatTargetConfirmDisplay('gift', target),
         extraLabel: msgTxt ? 'Tabrik matni' : '',
         extraVal: msgTxt,
         price,
         isFreeBear: isFree,
-        payload: { gift_id: String(g.id), target_username: target, message_text: msgTxt, hide_name: state.giftHideName, use_free_bear: isFree }
+        isBearSwap: isSwap,
+        payload: {
+          gift_id: String(g.id),
+          target_username: target,
+          message_text: msgTxt,
+          hide_name: state.giftHideName,
+          use_free_bear: isFree && !isSwap,
+          swap_bear_to_15: isSwap
+        }
       });
     }
 
@@ -2385,9 +2982,15 @@
           haptic('success');
           if (typeof d.new_balance === 'number') state.balance = d.new_balance;
           if (typeof d.free_bears_count === 'number') state.freeBears = d.free_bears_count;
+          if (act.isBearSwap) state.giftBearSwapMode = false;
+          const wasPaid = !act.isFreeBear && Number(act.price || 0) > 0;
           closeConfirmModal();
           renderAllUI();
-          showToast(d.message || 'Buyurtma qabul qilindi! ✅');
+          const pokMsg = document.getElementById('pok-msg');
+          const pokWheel = document.getElementById('pok-wheel-btn');
+          if (pokMsg) pokMsg.innerText = d.message || 'Buyurtmangiz qabul qilindi va bir necha soniyada yetkaziladi!';
+          if (pokWheel) pokWheel.classList.toggle('hidden', !wasPaid || !state.wheelActive);
+          document.getElementById('purchase-ok-modal')?.classList.remove('hidden');
           setTimeout(() => loadUserInfo(false), 1800);
         } else if (d && d.error === 'subscription_required') {
           closeConfirmModal();
@@ -2426,12 +3029,13 @@
       }
     }
     function goDepositMissing(missing) {
-      const amt = Math.max(1000, Math.ceil(Number(missing || 10000) / 1000) * 1000);
+      const amt = Math.max(1000, Math.ceil(Number(missing || 10000)));
       depAmount = amt;
       document.getElementById('dep-amt').value = amt;
+      document.querySelectorAll('#dep-form-card .tile').forEach(b => b.classList.toggle('active', Number(b.dataset.dep) === amt));
       document.getElementById('btn-create-dep').innerText = `💳 To'lov cheki yaratish (${fmtSum(amt)})`;
       switchNav('deposit');
-      showToast(`Balansda ${fmtSum(missing)} yetmayapti`);
+      showToast(`Balansda ${fmtSum(missing)} yetmayapti — to'lov cheki tayyor!`);
     }
     async function createDeposit() {
       const v = parseInt(document.getElementById('dep-amt').value || String(depAmount), 10);
@@ -2475,7 +3079,9 @@
 
       const stEl = document.getElementById('dep-status');
       stEl.className = 'status-pill';
-      document.getElementById('dep-status-txt').innerText = "To'lov kutilmoqda...";
+      document.getElementById('dep-status-txt').innerText = d.receipt_submitted ? "Chek tekshirilmoqda..." : "To'lov kutilmoqda...";
+      clearSelectedReceiptFile();
+      setDepositReceiptSubmittedUI(Boolean(d.receipt_submitted));
 
       const totalSec = (d.timeout_minutes || 15) * 60;
       let rem = d.remaining_seconds != null ? d.remaining_seconds : totalSec;
@@ -2496,10 +3102,16 @@
         }
         if (rem <= 0) {
           clearInterval(state.depTimerId);
-          clearInterval(state.depPollId);
-          stEl.className = 'status-pill expired';
-          document.getElementById('dep-status-txt').innerText = 'Chek muddati tugadi';
-          document.getElementById('active-dep-banner')?.classList.add('hidden');
+          if (state.activeDeposit && state.activeDeposit.receipt_submitted) {
+            stEl.className = 'status-pill';
+            document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
+            document.getElementById('dep-timer').innerText = 'Tekshirilmoqda';
+          } else {
+            clearInterval(state.depPollId);
+            stEl.className = 'status-pill expired';
+            document.getElementById('dep-status-txt').innerText = 'Chek muddati tugadi';
+            document.getElementById('active-dep-banner')?.classList.add('hidden');
+          }
         }
         rem--;
       };
@@ -2509,9 +3121,120 @@
       clearInterval(state.depPollId);
       state.depPollId = setInterval(() => checkDepositStatus(d.order_id), 3500);
     }
+    function setDepositReceiptSubmittedUI(isSubmitted) {
+      const formEl = document.getElementById('dep-rcpt-form');
+      const sentEl = document.getElementById('dep-rcpt-sent');
+      if (formEl) formEl.classList.toggle('hidden', !!isSubmitted);
+      if (sentEl) sentEl.classList.toggle('hidden', !isSubmitted);
+    }
+    function clearSelectedReceiptFile() {
+      state.selectedReceiptFile = null;
+      const inp = document.getElementById('dep-rcpt-input');
+      if (inp) inp.value = '';
+      document.getElementById('dep-rcpt-preview')?.classList.add('hidden');
+      document.getElementById('btn-send-rcpt')?.classList.add('hidden');
+      const pickBtn = document.getElementById('btn-pick-rcpt');
+      if (pickBtn) pickBtn.innerHTML = '<span>📎 Chek tanlash (Rasm yoki PDF)</span>';
+    }
+    function onReceiptFilePicked(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const MAX_B = 5 * 1024 * 1024;
+      if (file.size > MAX_B) {
+        haptic('error');
+        clearSelectedReceiptFile();
+        showToast('⚠️ Fayl hajmi 5 MB dan oshmasligi kerak!');
+        return;
+      }
+      const nameLow = (file.name || '').toLowerCase();
+      const typeLow = (file.type || '').toLowerCase();
+      const isPdf = typeLow === 'application/pdf' || nameLow.endsWith('.pdf');
+      const isImg = ['image/jpeg', 'image/png', 'image/webp'].includes(typeLow) || /\.(jpg|jpeg|png|webp)$/.test(nameLow);
+      if (!isPdf && !isImg) {
+        haptic('error');
+        clearSelectedReceiptFile();
+        showToast('⚠️ Faqat JPG, PNG, WEBP rasm yoki PDF yuklang!');
+        return;
+      }
+      haptic('light');
+      state.selectedReceiptFile = file;
+      const prev = document.getElementById('dep-rcpt-preview');
+      const thumb = document.getElementById('dep-rcpt-thumb');
+      const pdfIc = document.getElementById('dep-rcpt-pdf-ic');
+      document.getElementById('dep-rcpt-fname').innerText = file.name || (isPdf ? 'chek.pdf' : 'chek.jpg');
+      document.getElementById('dep-rcpt-fsize').innerText = file.size >= 1048576
+        ? `${(file.size / 1048576).toFixed(2)} MB`
+        : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+      if (isPdf) {
+        thumb?.classList.add('hidden');
+        pdfIc?.classList.remove('hidden');
+      } else {
+        pdfIc?.classList.add('hidden');
+        if (thumb) {
+          const reader = new FileReader();
+          reader.onload = (ev) => { thumb.src = ev.target.result; thumb.classList.remove('hidden'); };
+          reader.readAsDataURL(file);
+        }
+      }
+      prev?.classList.remove('hidden');
+      document.getElementById('btn-send-rcpt')?.classList.remove('hidden');
+      const pickBtn = document.getElementById('btn-pick-rcpt');
+      if (pickBtn) pickBtn.innerHTML = '<span>🔄 Boshqa fayl tanlash</span>';
+    }
+    async function submitDepositReceipt() {
+      if (!state.activeDeposit?.order_id) return;
+      if (!state.selectedReceiptFile) return showToast('Avval chek rasmi yoki PDF faylini tanlang');
+      const btn = document.getElementById('btn-send-rcpt');
+      btn.disabled = true;
+      btn.innerText = 'Yuborilmoqda...';
+      try {
+        const api = await ensureApiUrl();
+        if (!api) throw new Error('Server bilan aloqa yo\'q');
+        const fd = new FormData();
+        fd.append('user_id', String(state.userId));
+        fd.append('order_id', String(state.activeDeposit.order_id));
+        fd.append('receipt', state.selectedReceiptFile, state.selectedReceiptFile.name || 'chek.jpg');
+        const r = await apiFetch(`${api}/api/upload_receipt`, { method: 'POST', body: fd });
+        const d = await r.json();
+        if (d && d.success && d.already_completed) {
+          // Avtomatik P2P to'lov allaqachon tushgan -> adminga YUBORILMADI, to'lov ekranidan chiqamiz!
+          haptic('success');
+          clearSelectedReceiptFile();
+          if (typeof d.user_balance === 'number') state.balance = d.user_balance;
+          const stEl = document.getElementById('dep-status');
+          stEl.className = 'status-pill paid';
+          document.getElementById('dep-status-txt').innerText = '✅ To\'lovingiz allaqachon balansingizga qo\'shilgan!';
+          clearInterval(state.depTimerId);
+          clearInterval(state.depPollId);
+          document.getElementById('active-dep-banner')?.classList.add('hidden');
+          renderAllUI();
+          showToast(d.message || '✅ To\'lovingiz allaqachon balansingizga qo\'shilgan!');
+          setTimeout(() => { clearActiveDepositUI(); loadUserInfo(false); }, 2200);
+        } else if (d && d.success) {
+          haptic('success');
+          clearSelectedReceiptFile();
+          state.activeDeposit.receipt_submitted = true;
+          setDepositReceiptSubmittedUI(true);
+          document.getElementById('dep-status-txt').innerText = 'Chek tekshirilmoqda...';
+          showToast(d.message || '✅ Chek adminga yuborildi!');
+        } else {
+          haptic('error');
+          if (d?.already_submitted) setDepositReceiptSubmittedUI(true);
+          showToast(d?.error || 'Chekni yuborishda xatolik');
+        }
+      } catch (e) {
+        haptic('error');
+        showToast(e.message || 'Tarmoq xatoligi');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '✅ To\'lov qildim (Chekni yuborish)';
+      }
+    }
     function clearActiveDepositUI() {
       clearInterval(state.depTimerId);
       clearInterval(state.depPollId);
+      clearSelectedReceiptFile();
+      setDepositReceiptSubmittedUI(false);
       state.activeDeposit = null;
       document.getElementById('dep-active-card').classList.add('hidden');
       document.getElementById('dep-form-card').classList.remove('hidden');
@@ -2526,18 +3249,31 @@
         if (!d || !d.success) return;
         if (d.status === 'COMPLETED') {
           haptic('success');
+          clearSelectedReceiptFile();
           state.balance = d.user_balance;
           const stEl = document.getElementById('dep-status');
           stEl.className = 'status-pill paid';
           document.getElementById('dep-status-txt').innerText = `✅ To'lov qabul qilindi! +${fmtSum(d.base_amount)}`;
+          document.getElementById('dep-rcpt-box')?.classList.add('hidden');
           clearInterval(state.depTimerId);
           clearInterval(state.depPollId);
           document.getElementById('active-dep-banner').classList.add('hidden');
           renderAllUI();
           showToast(`🎉 +${fmtSum(d.base_amount)} balansingizga qo'shildi!`);
-          setTimeout(() => { clearActiveDepositUI(); loadUserInfo(false); }, 2500);
+          setTimeout(() => {
+            document.getElementById('dep-rcpt-box')?.classList.remove('hidden');
+            clearActiveDepositUI();
+            loadUserInfo(false);
+          }, 2500);
         } else if (d.status === 'CANCELLED' || d.status === 'EXPIRED') {
           clearActiveDepositUI();
+          showToast(d.status === 'CANCELLED' ? 'To\'lov cheki bekor qilindi' : 'Chek muddati tugadi');
+        } else if (d.receipt_submitted && state.activeDeposit && !state.activeDeposit.receipt_submitted) {
+          // Bot orqali chek yuborilgan bo'lsa WebApp ham darhol sinxron bo'ladi!
+          state.activeDeposit.receipt_submitted = true;
+          clearSelectedReceiptFile();
+          setDepositReceiptSubmittedUI(true);
+          document.getElementById('dep-status-txt').innerText = 'Chek tekshirilmoqda...';
         }
       } catch (e) {}
     }
@@ -2728,7 +3464,8 @@
             renderAllUI();
             updateWheelModalUI();
             if (won) {
-              haptic('success');
+              playUiSound('win');
+              haptic('success', true);
               if (typeof window._triggerSnowCelebration === 'function') window._triggerSnowCelebration();
               resMsg.innerHTML = '<span style="color:var(--green);">🎉 TABRIKLAYMIZ! 🧸 Tekin Ayiqcha yutdingiz!</span>';
               showToast('🎉 🧸 Tekin Ayiqcha yutdingiz!');
@@ -2777,6 +3514,10 @@
           : (o.order_type === 'GIFT' ? `🎁 Telegram Gift` : `💳 Balans to'ldirish`));
         const amtTxt = (o.order_type === 'GIFT' && Number(o.amount) === 0) ? '<span style="color:var(--green);">Tekin 🎁</span>' : fmtSum(o.amount);
         const sub = o.target && o.target !== 'balance' ? `@${escapeHtml(o.target)}` : 'Shaxsiy hisob';
+        const canRepeat = o.order_type === 'STARS' || o.order_type === 'PREMIUM';
+        const repBtn = canRepeat
+          ? `<button type="button" class="ord-repeat-btn" onclick="event.stopPropagation(); repeatOrder(${Number(o.id)})">🔄 Qayta</button>`
+          : '';
         html += `
           <div class="ord-row" onclick="openReceiptModal(${Number(o.id)})">
             <div class="ord-top">
@@ -2784,13 +3525,55 @@
               <span class="st-pill ${stCls}">${stTxt}</span>
             </div>
             <div class="ord-top" style="margin-top:6px;font-size:12px;color:var(--muted);">
-              <span>${sub}</span>
+              <span>${sub}${repBtn}</span>
               <b style="color:var(--text);font-family:ui-monospace,monospace;">${amtTxt}</b>
             </div>
           </div>
         `;
       });
       box.innerHTML = html;
+    }
+    function repeatOrder(orderId) {
+      const o = (state.orders || []).find(x => Number(x.id) === Number(orderId));
+      if (!o) return;
+      haptic('medium');
+      const target = normalizeUsernameJS(o.target || '');
+      const own = (state.username || '').toLowerCase();
+      switchNav('shop');
+      if (o.order_type === 'STARS') {
+        switchProduct('stars');
+        const qty = Math.max(25, Math.min(50000, Number(o.quantity || 50)));
+        state.selectedStars = qty;
+        document.getElementById('stars-qty').value = qty;
+        document.querySelectorAll('#sec-stars .tile').forEach(b => b.classList.toggle('active', Number(b.dataset.stars) === qty));
+        if (target && target !== 'balance') {
+          if (own && target.toLowerCase() === own) {
+            setRec('stars', 'self');
+          } else {
+            setRec('stars', 'other');
+            document.getElementById('stars-user').value = '@' + target;
+            onRecipientInput('stars', true);
+          }
+        }
+        renderPrices();
+        showToast(`🔄 ${qty} ⭐️ Stars tayyor to'ldirildi!`);
+      } else if (o.order_type === 'PREMIUM') {
+        switchProduct('premium');
+        const m = [1, 3, 6, 12].includes(Number(o.quantity)) ? Number(o.quantity) : 3;
+        state.selectedPremMonths = m;
+        document.querySelectorAll('#sec-premium .tile').forEach(b => b.classList.toggle('active', Number(b.dataset.pm) === m));
+        if (target && target !== 'balance') {
+          if (own && target.toLowerCase() === own) {
+            setRec('prem', 'self');
+          } else {
+            setRec('prem', 'other');
+            document.getElementById('prem-user').value = '@' + target;
+            onRecipientInput('prem', true);
+          }
+        }
+        renderPrices();
+        showToast(`🔄 ${m} oylik Premium tayyor to'ldirildi!`);
+      }
     }
     function openReceiptModal(orderId) {
       const o = (state.orders || []).find(x => Number(x.id) === Number(orderId));
@@ -2919,7 +3702,7 @@
         sBtn.innerText = `⭐️ Xarid qilish (${fmtSum(starsCost)})`;
       } else {
         sBtn.className = 'btn btn-emerald btn-snow btn-icicle';
-        sBtn.innerText = `💳 Balansni to'ldirish (+${fmtSum(starsCost - state.balance)})`;
+        sBtn.innerText = `💳 Yetishmayotgan ${fmtSum(starsCost - state.balance)} ni to'ldirish`;
       }
 
       document.getElementById('pp-1').innerText = fmtSum(state.prices.premium_1m);
@@ -2939,7 +3722,7 @@
         pBtn.innerText = `💎 Premium olish (${fmtSum(pCost)})`;
       } else {
         pBtn.className = 'btn btn-emerald btn-snow btn-icicle';
-        pBtn.innerText = `💳 Balansni to'ldirish (+${fmtSum(pCost - state.balance)})`;
+        pBtn.innerText = `💳 Yetishmayotgan ${fmtSum(pCost - state.balance)} ni to'ldirish`;
       }
       renderGiftSummary();
     }
@@ -2947,6 +3730,16 @@
     function renderAllUI() {
       document.getElementById('hdr-bal').innerText = fmtSum(state.balance);
       document.getElementById('dep-bal').innerText = fmtSum(state.balance);
+
+      // Admin Aksiya / E'lon lentasi
+      const pb = document.getElementById('promo-banner');
+      const pt = document.getElementById('promo-banner-txt');
+      if (pb && pt) {
+        const showPb = Boolean(state.promoBanner && state.promoBanner.enabled && state.promoBanner.text);
+        pb.classList.toggle('hidden', !showPb);
+        if (showPb) pt.innerText = state.promoBanner.text;
+      }
+
       document.getElementById('shop-wheel-pill').innerText = state.freeBears > 0
         ? `🧸 ${state.freeBears} ta tekin!`
         : `${state.spins} ta imkon`;
@@ -2962,9 +3755,6 @@
 
       document.getElementById('prof-user-name').innerText = state.firstName || 'Mijoz';
       document.getElementById('prof-user-sub').innerText = state.username ? '@' + state.username : `ID: ${state.userId}`;
-      const lvl = state.stats.level || 'Bronze';
-      const lvlIc = lvl === 'Diamond' ? '💎' : (lvl === 'Gold' ? '🥇' : (lvl === 'Silver' ? '🥈' : '🥉'));
-      document.getElementById('prof-level').innerText = `${lvl} ${lvlIc}`;
 
       document.getElementById('prof-spins').innerText = `${state.spins} ta`;
       document.getElementById('prof-bears').innerText = `${state.freeBears} ta`;
@@ -2974,6 +3764,8 @@
       document.getElementById('ref-act').innerText = String(state.refStats.active_referrals || 0);
       document.getElementById('ref-earn').innerText = fmtSum(state.refStats.total_earned || 0);
 
+      renderSettingsUI();
+      ['stars', 'prem', 'gift'].forEach(sc => renderRecentRecipients(sc));
       renderPrices();
       if (state.gifts.length > 0) renderGifts();
       if (state.currentNav === 'profile') renderOrders();
@@ -3009,10 +3801,16 @@
         if (d.stats) state.stats = Object.assign(state.stats, d.stats);
         if (d.brand) state.brand = Object.assign(state.brand, d.brand);
         if (Array.isArray(d.detailed_orders)) state.orders = d.detailed_orders;
+        if (Array.isArray(d.recent_recipients)) state.recentRecipients = d.recent_recipients;
+        if (d.promo_banner) state.promoBanner = d.promo_banner;
 
         if (d.active_deposit && d.active_deposit.order_id) {
           if (!state.activeDeposit || state.activeDeposit.order_id !== d.active_deposit.order_id) {
             showActiveDeposit(d.active_deposit);
+          } else if (d.active_deposit.receipt_submitted && !state.activeDeposit.receipt_submitted) {
+            state.activeDeposit.receipt_submitted = true;
+            setDepositReceiptSubmittedUI(true);
+            document.getElementById('dep-status-txt').innerText = 'Chek tekshirilmoqda...';
           }
         } else if (state.activeDeposit) {
           clearActiveDepositUI();
@@ -3041,6 +3839,7 @@
       if (qSp > 0) state.prices.star_price = qSp;
 
       applyTheme();
+      initHomeScreenStatus();
       initSnowfall();
       startWelcomeSplash();
       renderAllUI();
