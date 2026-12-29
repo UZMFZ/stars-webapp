@@ -1369,7 +1369,7 @@
         <div class="bank-card">
           <div class="bc-top">
             <span id="rc-card-net" class="bc-net-pill">HUMO</span>
-            <span class="bc-bank-lbl">BANK KARTASI</span>
+            <span id="rc-card-bank" class="bc-bank-lbl">BANK KARTASI</span>
           </div>
           <div class="bc-chip"><div class="bc-chip-inner"><div></div><div></div></div></div>
           <div class="bc-num-row">
@@ -1395,21 +1395,21 @@
           <div class="prog-track"><div id="dep-prog-bar" class="prog-fill"></div></div>
           <div class="amt-warn">
             <span style="font-size:14px;flex-shrink:0;">⚡️</span>
-            <div>Kartaga aynan <b id="dep-warn-amt">0 so'm</b> o'tkazing — <b>to'lov tizimi avtomatik tekshirilmoqda</b>.</div>
+            <div>Kartaga aynan <b id="dep-warn-amt">0 so'm</b> o'tkazing.</div>
           </div>
           <div id="dep-status" class="status-pill">
             <span class="ping-dot"></span>
-            <span id="dep-status-txt">To'lov tizimi avtomatik tekshirilmoqda...</span>
+            <span id="dep-status-txt">To'lov tizimi avtomatik tekshirmoqda...</span>
           </div>
 
           <!-- Chek yuklash (Rasm / PDF · max 5 MB) — Bot va WebApp da bir xil qoida -->
           <div id="dep-rcpt-box" class="rcpt-upload-box">
             <div class="rcpt-upload-title">
-              <span>📎 Chek yuborish</span>
+              <span>🧾 Chek yuborish</span>
               <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Rasm / PDF · max 5 MB</span>
             </div>
             <div id="dep-rcpt-sub" class="rcpt-upload-sub">
-              Agar <b>5 daqiqa</b> ichida avtomatik tasdiqlanmasa, chek yuborish orqali chekingizni (rasm yoki PDF) yuborishingiz mumkin:
+              Agar to'lov <b>5 daqiqa</b> ichida tasdiqlanmasa, «🧾 Chek yuborish» orqali chekni yuborishingiz mumkin.
             </div>
             <input id="dep-rcpt-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" onchange="onReceiptFilePicked(this)" />
             <div id="dep-rcpt-form">
@@ -3083,6 +3083,9 @@
       document.getElementById('dep-active-card').classList.remove('hidden');
       document.getElementById('rc-order-id-lbl').innerText = `#ORD-${d.order_id}`;
       document.getElementById('rc-card-net').innerText = detectCardNet(d.card);
+      const bankLbl = String(d.bank || '').trim();
+      const bankEl = document.getElementById('rc-card-bank');
+      if (bankEl) bankEl.innerText = bankLbl ? bankLbl.toUpperCase() : 'BANK KARTASI';
       document.getElementById('dep-card-num').innerText = fmtCard(d.card);
       document.getElementById('dep-card-holder').innerText = String(d.holder || '---').toUpperCase();
       document.getElementById('dep-exact-amt').innerText = fmtSum(d.unique_amount);
@@ -3092,7 +3095,7 @@
       stEl.className = 'status-pill';
       document.getElementById('dep-status-txt').innerText = d.receipt_submitted
         ? "Chek admin tekshiruvida..."
-        : "To'lov tizimi avtomatik tekshirilmoqda...";
+        : "To'lov tizimi avtomatik tekshirmoqda...";
       document.getElementById('btn-dep-new')?.classList.add('hidden');
       document.getElementById('btn-dep-cancel')?.classList.remove('hidden');
       clearSelectedReceiptFile();
