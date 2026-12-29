@@ -1391,26 +1391,25 @@
               </button>
             </div>
           </div>
-          <div id="dep-timer" class="rc-digital-timer">15 : 00</div>
+          <div id="dep-timer" class="rc-digital-timer">05 : 00</div>
           <div class="prog-track"><div id="dep-prog-bar" class="prog-fill"></div></div>
           <div class="amt-warn">
-            <span style="font-size:14px;flex-shrink:0;">⚠️</span>
-            <div>Aynan <b id="dep-warn-amt">0 so'm</b> yuboring. Boshqa summa yuborsangiz — hatto 1 so'm farq bo'lsa ham — pul avtomatik hisobingizga tushmaydi.</div>
+            <span style="font-size:14px;flex-shrink:0;">⚡️</span>
+            <div>Kartaga aynan <b id="dep-warn-amt">0 so'm</b> o'tkazing — <b>to'lov tizimi avtomatik tekshirilmoqda</b>.</div>
           </div>
           <div id="dep-status" class="status-pill">
             <span class="ping-dot"></span>
-            <span id="dep-status-txt">To'lov kutilmoqda...</span>
+            <span id="dep-status-txt">To'lov tizimi avtomatik tekshirilmoqda...</span>
           </div>
 
           <!-- Chek yuklash (Rasm / PDF · max 5 MB) — Bot va WebApp da bir xil qoida -->
           <div id="dep-rcpt-box" class="rcpt-upload-box">
             <div class="rcpt-upload-title">
-              <span>📎 To'lov chekini yuborish</span>
+              <span>📎 Chek yuborish</span>
               <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Rasm / PDF · max 5 MB</span>
             </div>
-            <div class="rcpt-upload-sub">
-              Aniq unikal summani o'tkazsangiz, balans <b>1 daqiqada avtomatik</b> tushadi.
-              Adashib boshqa summa o'tkazgan bo'lsangiz — chek rasmi yoki PDF yuklab tasdiqlating:
+            <div id="dep-rcpt-sub" class="rcpt-upload-sub">
+              Agar <b>5 daqiqa</b> ichida avtomatik tasdiqlanmasa, chek yuborish orqali chekingizni (rasm yoki PDF) yuborishingiz mumkin:
             </div>
             <input id="dep-rcpt-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" onchange="onReceiptFilePicked(this)" />
             <div id="dep-rcpt-form">
@@ -1437,7 +1436,8 @@
           </div>
         </div>
 
-        <button class="btn btn-danger" onclick="cancelDeposit()">❌ Chekni bekor qilish</button>
+        <button id="btn-dep-new" class="btn btn-soft hidden" style="margin-bottom:8px;" onclick="clearActiveDepositUI()">🔄 Yangi chek ochish</button>
+        <button id="btn-dep-cancel" class="btn btn-danger" onclick="cancelDeposit()">❌ Chekni bekor qilish</button>
       </div>
     </section>
 
@@ -3079,11 +3079,15 @@
 
       const stEl = document.getElementById('dep-status');
       stEl.className = 'status-pill';
-      document.getElementById('dep-status-txt').innerText = d.receipt_submitted ? "Chek tekshirilmoqda..." : "To'lov kutilmoqda...";
+      document.getElementById('dep-status-txt').innerText = d.receipt_submitted
+        ? "Chek admin tekshiruvida..."
+        : "To'lov tizimi avtomatik tekshirilmoqda...";
+      document.getElementById('btn-dep-new')?.classList.add('hidden');
+      document.getElementById('btn-dep-cancel')?.classList.remove('hidden');
       clearSelectedReceiptFile();
       setDepositReceiptSubmittedUI(Boolean(d.receipt_submitted));
 
-      const totalSec = (d.timeout_minutes || 15) * 60;
+      const totalSec = (d.timeout_minutes || 5) * 60;
       let rem = d.remaining_seconds != null ? d.remaining_seconds : totalSec;
       state.depTotalSec = Math.max(totalSec, rem);
 
@@ -3095,22 +3099,26 @@
         document.getElementById('dep-timer').innerText = ts;
         document.getElementById('dep-prog-bar').style.width = `${Math.max(0, Math.min(100, (rem / state.depTotalSec) * 100))}%`;
         const b = document.getElementById('active-dep-banner');
-        if (b) {
+        if (b && rem > 0) {
           b.classList.remove('hidden');
           document.getElementById('banner-dep-title').innerText = `Faol to'lov cheki #${d.order_id}`;
           document.getElementById('banner-dep-sub').innerText = `${fmtSum(d.unique_amount)} · ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
         if (rem <= 0) {
           clearInterval(state.depTimerId);
+          document.getElementById('active-dep-banner')?.classList.add('hidden');
+          if (state.activeDeposit) state.activeDeposit.graceExpired = true;
           if (state.activeDeposit && state.activeDeposit.receipt_submitted) {
             stEl.className = 'status-pill';
             document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
             document.getElementById('dep-timer').innerText = 'Tekshirilmoqda';
           } else {
-            clearInterval(state.depPollId);
+            // 5 daqiqa tugasa ham chek yuklash oynasi OCHIQ QOLADI!
             stEl.className = 'status-pill expired';
-            document.getElementById('dep-status-txt').innerText = 'Chek muddati tugadi';
-            document.getElementById('active-dep-banner')?.classList.add('hidden');
+            document.getElementById('dep-status-txt').innerText = "5 daqiqa tugadi — to'lagan bo'lsangiz pastdan chek yuboring";
+            document.getElementById('dep-timer').innerText = '00 : 00';
+            document.getElementById('btn-dep-new')?.classList.remove('hidden');
+            document.getElementById('btn-dep-cancel')?.classList.add('hidden');
           }
         }
         rem--;
@@ -3235,6 +3243,8 @@
       clearInterval(state.depPollId);
       clearSelectedReceiptFile();
       setDepositReceiptSubmittedUI(false);
+      document.getElementById('btn-dep-new')?.classList.add('hidden');
+      document.getElementById('btn-dep-cancel')?.classList.remove('hidden');
       state.activeDeposit = null;
       document.getElementById('dep-active-card').classList.add('hidden');
       document.getElementById('dep-form-card').classList.remove('hidden');
@@ -3265,15 +3275,41 @@
             clearActiveDepositUI();
             loadUserInfo(false);
           }, 2500);
-        } else if (d.status === 'CANCELLED' || d.status === 'EXPIRED') {
+        } else if (d.status === 'CANCELLED') {
           clearActiveDepositUI();
-          showToast(d.status === 'CANCELLED' ? 'To\'lov cheki bekor qilindi' : 'Chek muddati tugadi');
+          showToast('To\'lov cheki bekor qilindi');
+        } else if (d.status === 'EXPIRED') {
+          if (d.receipt_submitted || d.receipt_grace_open) {
+            // 5 daqiqa tugagan bo'lsa ham chek yuklash / admin tekshiruvi oynasini ochiq saqlaymiz!
+            if (state.activeDeposit) state.activeDeposit.graceExpired = true;
+            const stEl = document.getElementById('dep-status');
+            if (d.receipt_submitted) {
+              if (state.activeDeposit && !state.activeDeposit.receipt_submitted) {
+                state.activeDeposit.receipt_submitted = true;
+                clearSelectedReceiptFile();
+                setDepositReceiptSubmittedUI(true);
+              }
+              stEl.className = 'status-pill';
+              document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
+              document.getElementById('dep-timer').innerText = 'Tekshirilmoqda';
+            } else {
+              stEl.className = 'status-pill expired';
+              document.getElementById('dep-status-txt').innerText = "5 daqiqa tugadi — to'lagan bo'lsangiz pastdan chek yuboring";
+              document.getElementById('dep-timer').innerText = '00 : 00';
+              document.getElementById('btn-dep-new')?.classList.remove('hidden');
+              document.getElementById('btn-dep-cancel')?.classList.add('hidden');
+            }
+            document.getElementById('active-dep-banner')?.classList.add('hidden');
+          } else {
+            clearActiveDepositUI();
+            showToast('Chek muddati tugadi');
+          }
         } else if (d.receipt_submitted && state.activeDeposit && !state.activeDeposit.receipt_submitted) {
           // Bot orqali chek yuborilgan bo'lsa WebApp ham darhol sinxron bo'ladi!
           state.activeDeposit.receipt_submitted = true;
           clearSelectedReceiptFile();
           setDepositReceiptSubmittedUI(true);
-          document.getElementById('dep-status-txt').innerText = 'Chek tekshirilmoqda...';
+          document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
         }
       } catch (e) {}
     }
@@ -3810,9 +3846,9 @@
           } else if (d.active_deposit.receipt_submitted && !state.activeDeposit.receipt_submitted) {
             state.activeDeposit.receipt_submitted = true;
             setDepositReceiptSubmittedUI(true);
-            document.getElementById('dep-status-txt').innerText = 'Chek tekshirilmoqda...';
+            document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
           }
-        } else if (state.activeDeposit) {
+        } else if (state.activeDeposit && !state.activeDeposit.graceExpired && !state.activeDeposit.receipt_submitted) {
           clearActiveDepositUI();
         }
         renderAllUI();
