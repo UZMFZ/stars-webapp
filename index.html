@@ -2426,6 +2426,7 @@
     }
 
     /* ==================== API URL RESOLUTION & AUTH ==================== */
+    const DEFAULT_DIRECT_API_URL = 'https://167-172-43-121.sslip.io';
     function sanitizeApiUrl(raw) {
       if (!raw || typeof raw !== 'string') return '';
       let v = raw.trim();
@@ -2433,7 +2434,8 @@
       try {
         const u = new URL(v);
         if (u.protocol !== 'https:') return '';
-        if (!/^[a-z0-9-]+\.trycloudflare\.com$/.test((u.hostname || '').toLowerCase())) return '';
+        const host = (u.hostname || '').toLowerCase();
+        if (host !== '167-172-43-121.sslip.io' && !/^[a-z0-9-]+\.trycloudflare\.com$/.test(host)) return '';
         return `${u.protocol}//${u.host}`;
       } catch (e) { return ''; }
     }
@@ -2447,30 +2449,39 @@
       } catch (e) {}
       return fetch(url, Object.assign({}, opts, { headers }));
     }
+    async function _pingApiUrl(url, timeoutMs = 2500) {
+      if (!url) return false;
+      try {
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), timeoutMs);
+        const r = await fetch(`${url}/api/ping`, { signal: c.signal, cache: 'no-store' });
+        clearTimeout(t);
+        return r.ok;
+      } catch (e) { return false; }
+    }
     async function ensureApiUrl() {
       state.apiUrl = sanitizeApiUrl(state.apiUrl);
-      if (state.apiUrl) {
-        try {
-          const c = new AbortController(); const t = setTimeout(() => c.abort(), 2500);
-          const r = await fetch(`${state.apiUrl}/api/ping`, { signal: c.signal, cache: 'no-store' });
-          clearTimeout(t);
-          if (r.ok) return state.apiUrl;
-        } catch (e) {}
+      if (state.apiUrl && await _pingApiUrl(state.apiUrl, 2500)) {
+        return state.apiUrl;
       }
       try {
         const r = await fetch(`./api.json?t=${Date.now()}`, { cache: 'no-store' });
         if (r.ok) {
           const d = await r.json();
           const clean = sanitizeApiUrl(d && d.api_url);
-          if (clean) {
+          if (clean && await _pingApiUrl(clean, 2500)) {
             state.apiUrl = clean;
             localStorage.setItem('sahiy_api_url', clean);
             return clean;
           }
         }
       } catch (e) {}
+      if (await _pingApiUrl(DEFAULT_DIRECT_API_URL, 3000)) {
+        state.apiUrl = DEFAULT_DIRECT_API_URL;
+        localStorage.setItem('sahiy_api_url', DEFAULT_DIRECT_API_URL);
+        return DEFAULT_DIRECT_API_URL;
+      }
       const cached = sanitizeApiUrl(localStorage.getItem('sahiy_api_url') || '');
-      state.apiUrl = state.apiUrl || cached;
+      state.apiUrl = state.apiUrl || cached || DEFAULT_DIRECT_API_URL;
       return state.apiUrl;
     }
 
