@@ -846,6 +846,107 @@
     .gate-msg { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
     .gate-actions { display: flex; flex-direction: column; gap: 9px; }
 
+    /* ==================== DEPOSIT 5-MIN LOCK & APPLE-PAY STYLE SUCCESS MODAL ==================== */
+    .rcpt-lock-pill {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 12px; border-radius: 13px;
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      color: var(--muted); font-size: 12px; font-weight: 700;
+      font-variant-numeric: tabular-nums; text-align: center;
+    }
+    #deposit-success-modal {
+      position: fixed; inset: 0; z-index: 165;
+      background: rgba(4, 11, 24, 0.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 16px;
+      animation: depBackdropIn 0.24s ease-out;
+    }
+    html:not(.dark) #deposit-success-modal { background: rgba(10, 32, 58, 0.48); }
+    @keyframes depBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+    .dep-ok-card {
+      position: relative; width: 100%; max-width: 372px;
+      background: var(--surface-solid);
+      border: 1.5px solid rgba(16, 185, 129, 0.42);
+      border-radius: 28px; padding: 28px 22px 22px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(16, 185, 129, 0.14) inset;
+      overflow: hidden;
+      animation: depCardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dep-ok-card::before {
+      content: ''; position: absolute; left: -15%; right: -15%; top: -45px; height: 160px;
+      background: radial-gradient(ellipse at 50% 40%, rgba(16, 185, 129, 0.24), transparent 72%);
+      pointer-events: none;
+    }
+    @keyframes depCardPop {
+      0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dep-ok-ring-wrap {
+      position: relative; width: 92px; height: 92px; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dep-ok-halo {
+      position: absolute; inset: 4px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.30) 0%, rgba(16, 185, 129, 0) 70%);
+      animation: depHaloPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes depHaloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.18); opacity: 0.35; }
+    }
+    .dep-ok-svg { width: 84px; height: 84px; position: relative; z-index: 2; }
+    .dep-ok-circle {
+      fill: rgba(16, 185, 129, 0.14); stroke: #10b981; stroke-width: 3.5;
+      stroke-linecap: round; stroke-dasharray: 226; stroke-dashoffset: 226;
+      transform-origin: center; transform: rotate(-90deg);
+    }
+    .dep-ok-check {
+      fill: none; stroke: #10b981; stroke-width: 4.5;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 56; stroke-dashoffset: 56;
+    }
+    #deposit-success-modal:not(.hidden) .dep-ok-circle {
+      animation: depDrawCircle 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #deposit-success-modal:not(.hidden) .dep-ok-check {
+      animation: depDrawCheck 0.34s 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes depDrawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes depDrawCheck { to { stroke-dashoffset: 0; } }
+    .dep-ok-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .dep-ok-sparks i {
+      position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; border-radius: 50%;
+      opacity: 0; margin: -3px 0 0 -3px;
+    }
+    #deposit-success-modal:not(.hidden) .dep-ok-sparks i {
+      animation: depSparkBurst 0.78s 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes depSparkBurst {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1); }
+    }
+    .dep-ok-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #10b981; font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .dep-ok-amt {
+      font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
+      color: #10b981; font-variant-numeric: tabular-nums; margin-bottom: 6px;
+    }
+    .dep-ok-sub {
+      font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 16px;
+    }
+    .dep-ok-kv {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 4px 14px; margin-bottom: 16px; text-align: left;
+    }
+    .dep-ok-kv .kv { padding: 10px 0; font-size: 13px; }
+
     /* ==================== 3-SECOND PERSONALIZED WINTER SPLASH (NO PROGRESS BAR) ==================== */
     #splash-screen {
       position: fixed; inset: 0; z-index: 120;
@@ -1412,6 +1513,10 @@
               Agar to'lov <b>5 daqiqa</b> ichida tasdiqlanmasa, «🧾 Chek yuborish» orqali chekni yuborishingiz mumkin.
             </div>
             <input id="dep-rcpt-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" onchange="onReceiptFilePicked(this)" />
+            <div id="dep-rcpt-lock" class="rcpt-lock-pill hidden">
+              <span>⏳</span>
+              <span id="dep-rcpt-lock-txt">Avto-tekshiruvdan keyin ochiladi (05:00)</span>
+            </div>
             <div id="dep-rcpt-form">
               <div id="dep-rcpt-preview" class="rcpt-preview hidden">
                 <img id="dep-rcpt-thumb" class="rcpt-thumb hidden" alt="Chek" />
@@ -1699,6 +1804,40 @@
         3. Tasdiqlang — <b>Sahiy Stars</b> telefoningiz ekranida alohida ilova bo'lib paydo bo'ladi!
       </div>
       <button class="btn btn-primary" onclick="closeHomeScreenModal()">Tushunarli ✅</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BALANS TO'LDIRILDI (PREMIUM ANIMATSIYA) ==================== -->
+  <div id="deposit-success-modal" class="hidden" onclick="if(event.target===this) closeDepositSuccessModal(false)">
+    <div class="dep-ok-card">
+      <div class="dep-ok-ring-wrap">
+        <div class="dep-ok-halo"></div>
+        <div class="dep-ok-sparks">
+          <i style="--tx:-52px;--ty:-36px;background:#10b981;"></i>
+          <i style="--tx:54px;--ty:-34px;background:#38bdf8;"></i>
+          <i style="--tx:-58px;--ty:14px;background:#f59e0b;"></i>
+          <i style="--tx:58px;--ty:16px;background:#10b981;"></i>
+          <i style="--tx:-30px;--ty:-56px;background:#38bdf8;"></i>
+          <i style="--tx:32px;--ty:-54px;background:#f59e0b;"></i>
+          <i style="--tx:-34px;--ty:48px;background:#10b981;"></i>
+          <i style="--tx:36px;--ty:46px;background:#38bdf8;"></i>
+        </div>
+        <svg class="dep-ok-svg" viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="dep-ok-circle" cx="42" cy="42" r="36"></circle>
+          <path class="dep-ok-check" d="M26 43.5 L37 54 L58 31"></path>
+        </svg>
+      </div>
+      <div class="dep-ok-badge">✓ BALANS TO'LDIRILDI</div>
+      <div id="dep-ok-amt" class="dep-ok-amt">+0 so'm</div>
+      <div class="dep-ok-sub">To'lovingiz qabul qilindi va hisobingizga muvaffaqiyatli qo'shildi!</div>
+      <div class="dep-ok-kv">
+        <div class="kv"><span>💳 Yangi balansingiz</span><span id="dep-ok-newbal" style="color:var(--green);">0 so'm</span></div>
+        <div class="kv"><span>🧾 To'lov raqami</span><span id="dep-ok-oid">#ORD-0</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-emerald btn-snow btn-icicle" onclick="closeDepositSuccessModal(true)">🛍 Xaridga o'tish</button>
+        <button class="btn btn-soft" onclick="closeDepositSuccessModal(false)">Yopish</button>
+      </div>
     </div>
   </div>
 
@@ -3099,11 +3238,11 @@
       document.getElementById('btn-dep-new')?.classList.add('hidden');
       document.getElementById('btn-dep-cancel')?.classList.remove('hidden');
       clearSelectedReceiptFile();
-      setDepositReceiptSubmittedUI(Boolean(d.receipt_submitted));
 
       const totalSec = (d.timeout_minutes || 5) * 60;
       let rem = d.remaining_seconds != null ? d.remaining_seconds : totalSec;
       state.depTotalSec = Math.max(totalSec, rem);
+      setDepositReceiptStateUI(rem, Boolean(d.receipt_submitted));
 
       clearInterval(state.depTimerId);
       const tick = () => {
@@ -3112,6 +3251,8 @@
         const ts = `${String(m).padStart(2, '0')} : ${String(s).padStart(2, '0')}`;
         document.getElementById('dep-timer').innerText = ts;
         document.getElementById('dep-prog-bar').style.width = `${Math.max(0, Math.min(100, (rem / state.depTotalSec) * 100))}%`;
+        const isSub = Boolean(state.activeDeposit && state.activeDeposit.receipt_submitted);
+        setDepositReceiptStateUI(rem, isSub);
         const b = document.getElementById('active-dep-banner');
         if (b && rem > 0) {
           b.classList.remove('hidden');
@@ -3122,12 +3263,12 @@
           clearInterval(state.depTimerId);
           document.getElementById('active-dep-banner')?.classList.add('hidden');
           if (state.activeDeposit) state.activeDeposit.graceExpired = true;
-          if (state.activeDeposit && state.activeDeposit.receipt_submitted) {
+          if (isSub) {
             stEl.className = 'status-pill';
             document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
             document.getElementById('dep-timer').innerText = 'Tekshirilmoqda';
           } else {
-            // 5 daqiqa tugasa ham chek yuklash oynasi OCHIQ QOLADI!
+            // 5 daqiqa tugagach chek yuklash oynasi AVTOMATIK OCHILADI!
             stEl.className = 'status-pill expired';
             document.getElementById('dep-status-txt').innerText = "5 daqiqa tugadi — to'lagan bo'lsangiz pastdan chek yuboring";
             document.getElementById('dep-timer').innerText = '00 : 00';
@@ -3143,11 +3284,94 @@
       clearInterval(state.depPollId);
       state.depPollId = setInterval(() => checkDepositStatus(d.order_id), 3500);
     }
-    function setDepositReceiptSubmittedUI(isSubmitted) {
+    function setDepositReceiptStateUI(remSec, isSubmitted) {
+      const lockEl = document.getElementById('dep-rcpt-lock');
+      const lockTxt = document.getElementById('dep-rcpt-lock-txt');
       const formEl = document.getElementById('dep-rcpt-form');
       const sentEl = document.getElementById('dep-rcpt-sent');
-      if (formEl) formEl.classList.toggle('hidden', !!isSubmitted);
-      if (sentEl) sentEl.classList.toggle('hidden', !isSubmitted);
+      if (isSubmitted) {
+        lockEl?.classList.add('hidden');
+        formEl?.classList.add('hidden');
+        sentEl?.classList.remove('hidden');
+        return;
+      }
+      sentEl?.classList.add('hidden');
+      if (remSec > 0) {
+        const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const ss = String(remSec % 60).padStart(2, '0');
+        if (lockTxt) lockTxt.innerText = `Avto-tekshiruvdan keyin ochiladi (${mm}:${ss})`;
+        lockEl?.classList.remove('hidden');
+        formEl?.classList.add('hidden');
+      } else {
+        lockEl?.classList.add('hidden');
+        formEl?.classList.remove('hidden');
+      }
+    }
+    function setDepositReceiptSubmittedUI(isSubmitted) {
+      const rem = (state.activeDeposit && !state.activeDeposit.graceExpired) ? 1 : 0;
+      setDepositReceiptStateUI(rem, !!isSubmitted);
+    }
+    function playDepositSuccessChime() {
+      if (!state.soundEnabled) return;
+      const ctx = _getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = [[880, 0, 0.14], [1174.66, 0.11, 0.24]];
+        for (const [freq, off, dur] of notes) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + off);
+          g.gain.setValueAtTime(0.0001, now + off);
+          g.gain.exponentialRampToValueAtTime(0.09, now + off + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + off + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + off); osc.stop(now + off + dur + 0.02);
+        }
+      } catch (e) {}
+    }
+    function showDepositSuccessModal(orderId, addedAmount, newBalance) {
+      const oid = Number(orderId || 0);
+      const amt = Math.max(0, Number(addedAmount || 0));
+      if (!oid || !amt) return;
+      const seenKey = `sahiy_dep_ok_${oid}`;
+      try { if (localStorage.getItem(seenKey) === '1') return; } catch (e) {}
+      try { localStorage.setItem(seenKey, '1'); } catch (e) {}
+
+      haptic('success');
+      playDepositSuccessChime();
+      if (typeof newBalance === 'number') state.balance = newBalance;
+      renderAllUI();
+
+      const modal = document.getElementById('deposit-success-modal');
+      const amtEl = document.getElementById('dep-ok-amt');
+      const balEl = document.getElementById('dep-ok-newbal');
+      const oidEl = document.getElementById('dep-ok-oid');
+      if (balEl) balEl.innerText = fmtSum(state.balance);
+      if (oidEl) oidEl.innerText = `#ORD-${oid}`;
+      if (modal) {
+        modal.classList.add('hidden');
+        void modal.offsetWidth;
+        modal.classList.remove('hidden');
+      }
+      if (amtEl) {
+        const startTs = performance.now();
+        const dur = 640;
+        const step = (nowTs) => {
+          const t = Math.min(1, (nowTs - startTs) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(amt * eased);
+          amtEl.innerText = `+${fmtSum(val)}`;
+          if (t < 1) requestAnimationFrame(step);
+          else amtEl.innerText = `+${fmtSum(amt)}`;
+        };
+        requestAnimationFrame(step);
+      }
+    }
+    function closeDepositSuccessModal(goShop = false) {
+      document.getElementById('deposit-success-modal')?.classList.add('hidden');
+      if (goShop) switchNav('shop');
     }
     function clearSelectedReceiptFile() {
       state.selectedReceiptFile = null;
@@ -3219,19 +3443,13 @@
         const r = await apiFetch(`${api}/api/upload_receipt`, { method: 'POST', body: fd });
         const d = await r.json();
         if (d && d.success && d.already_completed) {
-          // Avtomatik P2P to'lov allaqachon tushgan -> adminga YUBORILMADI, to'lov ekranidan chiqamiz!
-          haptic('success');
-          clearSelectedReceiptFile();
-          if (typeof d.user_balance === 'number') state.balance = d.user_balance;
-          const stEl = document.getElementById('dep-status');
-          stEl.className = 'status-pill paid';
-          document.getElementById('dep-status-txt').innerText = '✅ To\'lovingiz allaqachon balansingizga qo\'shilgan!';
-          clearInterval(state.depTimerId);
-          clearInterval(state.depPollId);
-          document.getElementById('active-dep-banner')?.classList.add('hidden');
-          renderAllUI();
-          showToast(d.message || '✅ To\'lovingiz allaqachon balansingizga qo\'shilgan!');
-          setTimeout(() => { clearActiveDepositUI(); loadUserInfo(false); }, 2200);
+          // Avtomatik P2P to'lov allaqachon tushgan -> adminga YUBORILMADI, animatsiyali tasdiq ekranini ochamiz!
+          const doneOid = state.activeDeposit?.order_id;
+          const doneAmt = Number(d.base_amount || state.activeDeposit?.base_amount || 0);
+          const newBal = typeof d.user_balance === 'number' ? d.user_balance : state.balance;
+          clearActiveDepositUI();
+          showDepositSuccessModal(doneOid, doneAmt, newBal);
+          setTimeout(() => loadUserInfo(false), 1200);
         } else if (d && d.success) {
           haptic('success');
           clearSelectedReceiptFile();
@@ -3242,6 +3460,7 @@
         } else {
           haptic('error');
           if (d?.already_submitted) setDepositReceiptSubmittedUI(true);
+          else if (d?.wait_auto_check) setDepositReceiptStateUI(Number(d.wait_seconds || 5), false);
           showToast(d?.error || 'Chekni yuborishda xatolik');
         }
       } catch (e) {
@@ -3272,23 +3491,9 @@
         const d = await r.json();
         if (!d || !d.success) return;
         if (d.status === 'COMPLETED') {
-          haptic('success');
-          clearSelectedReceiptFile();
-          state.balance = d.user_balance;
-          const stEl = document.getElementById('dep-status');
-          stEl.className = 'status-pill paid';
-          document.getElementById('dep-status-txt').innerText = `✅ To'lov qabul qilindi! +${fmtSum(d.base_amount)}`;
-          document.getElementById('dep-rcpt-box')?.classList.add('hidden');
-          clearInterval(state.depTimerId);
-          clearInterval(state.depPollId);
-          document.getElementById('active-dep-banner').classList.add('hidden');
-          renderAllUI();
-          showToast(`🎉 +${fmtSum(d.base_amount)} balansingizga qo'shildi!`);
-          setTimeout(() => {
-            document.getElementById('dep-rcpt-box')?.classList.remove('hidden');
-            clearActiveDepositUI();
-            loadUserInfo(false);
-          }, 2500);
+          clearActiveDepositUI();
+          showDepositSuccessModal(d.order_id, d.base_amount, d.user_balance);
+          setTimeout(() => loadUserInfo(false), 1200);
         } else if (d.status === 'CANCELLED') {
           clearActiveDepositUI();
           showToast('To\'lov cheki bekor qilindi');
@@ -3307,6 +3512,8 @@
               document.getElementById('dep-status-txt').innerText = 'Chek admin tekshiruvida...';
               document.getElementById('dep-timer').innerText = 'Tekshirilmoqda';
             } else {
+              clearInterval(state.depTimerId);
+              setDepositReceiptStateUI(0, false);
               stEl.className = 'status-pill expired';
               document.getElementById('dep-status-txt').innerText = "5 daqiqa tugadi — to'lagan bo'lsangiz pastdan chek yuboring";
               document.getElementById('dep-timer').innerText = '00 : 00';
@@ -3318,6 +3525,10 @@
             clearActiveDepositUI();
             showToast('Chek muddati tugadi');
           }
+        } else if (d.receipt_grace_open && !d.receipt_submitted) {
+          clearInterval(state.depTimerId);
+          if (state.activeDeposit) state.activeDeposit.graceExpired = true;
+          setDepositReceiptStateUI(0, false);
         } else if (d.receipt_submitted && state.activeDeposit && !state.activeDeposit.receipt_submitted) {
           // Bot orqali chek yuborilgan bo'lsa WebApp ham darhol sinxron bo'ladi!
           state.activeDeposit.receipt_submitted = true;
@@ -3865,10 +4076,24 @@
         } else if (state.activeDeposit && !state.activeDeposit.graceExpired && !state.activeDeposit.receipt_submitted) {
           clearActiveDepositUI();
         }
+        if (d.recent_completed_deposit && d.recent_completed_deposit.order_id) {
+          showDepositSuccessModal(
+            d.recent_completed_deposit.order_id,
+            d.recent_completed_deposit.base_amount,
+            state.balance
+          );
+        }
         renderAllUI();
         if (manual) showToast('Yangilandi ✅');
       } catch (e) {}
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        if (state.activeDeposit?.order_id) checkDepositStatus(state.activeDeposit.order_id);
+        else loadUserInfo(false);
+      }
+    });
 
     /* ==================== BOOT ==================== */
     document.addEventListener('DOMContentLoaded', () => {
