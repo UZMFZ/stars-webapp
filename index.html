@@ -1402,7 +1402,6 @@
             <div class="ny-timer-lbl">Soniya</div>
           </div>
         </div>
-        <div id="ny-arrived-box" class="ny-arrived-banner hidden">🎉 2027 MUBORAK!</div>
         <p id="ny-s1-desc" class="ny-desc">Yangi 2027-yil kirib kelishini Sahiy Stars bilan birga bayramona qarshi oling.</p>
         <div class="ny-actions">
           <button class="btn btn-gold" type="button" onclick="goNYSlide(2)">Keyingi →</button>
@@ -1426,7 +1425,7 @@
         <div class="ny-orb sparkle">🎄</div>
         <div class="ny-kicker">Maxsus bayram e’loni</div>
         <h1 class="ny-title">10 ta maxsus sovg‘a sizni kutmoqda!</h1>
-        <p class="ny-desc">Yangi yil kirib kelishi bilan botga zudlik bilan kiring — vaqt tugamasidan 10 ta maxsus sovg‘a o‘yinida qatnashib qoling!</p>
+        <p id="ny-s3-desc" class="ny-desc">Yangi yil kirib kelishi bilan botga zudlik bilan kiring — vaqt tugamasidan 10 ta maxsus sovg‘a o‘yinida qatnashib qoling!</p>
         <div class="ny-actions">
           <button id="ny-s3-join-btn" class="btn btn-rose hidden" type="button" onclick="openNYGiveawayPost()">🎁 Hoziroq qatnashish →</button>
           <button class="btn btn-gold" type="button" onclick="finishWelcomeSplash(false)">Davom etish →</button>
@@ -1506,7 +1505,7 @@
     <!-- ==================== 1. DO'KON (3 TA TOZA BO'LIM: STARS | PREMIUM | GIFT) ==================== -->
     <section id="view-shop">
       <!-- 00:00 dan oldingi ixcham taymer kapsulasi -->
-      <div id="ny-pre-strip" class="ny-shop-strip" onclick="switchProduct('gift')">
+      <div id="ny-pre-strip" class="ny-shop-strip hidden" onclick="switchProduct('gift')">
         <div class="ny-shop-left">
           <div class="ny-shop-ic">🎄</div>
           <div style="min-width:0;">
@@ -1520,12 +1519,12 @@
       <!-- 00:00 dan keyin 3 ta bo'limdan OLDIN doimiy chiqadigan Maxsus 10 ta Sovg'a bo'limi -->
       <div id="ny-special-section" class="ny-special-card hidden">
         <div class="ny-special-top">
-          <span class="ny-special-badge">✨ Yangi 2027-yil sovg‘asi</span>
+          <span class="ny-special-badge">✨ 2027 Bayram aksiyasi</span>
           <span id="ny-special-cnt" class="ny-special-cnt hidden">👥 0 ta</span>
         </div>
-        <h3 id="ny-special-title" class="ny-special-title">🎁 10 ta Maxsus Yangi Yil Sovg‘asi</h3>
+        <h3 id="ny-special-title" class="ny-special-title">🎁 10 ta Maxsus Sovg‘a</h3>
         <p id="ny-special-desc" class="ny-special-desc">
-          Yangi 2027-yil muborak! Vaqt tugamasidan hoziroq qatnashib qoling — 10 nafar g‘olib tasodifiy aniqlanadi.
+          Sodiq mijozlarimiz uchun bayram sovg‘alari! Vaqt tugamasidan hoziroq qatnashib qoling — 10 nafar g‘olib tasodifiy aniqlanadi.
         </p>
         <button id="ny-special-btn" class="btn btn-gold" type="button" onclick="openNYGiveawayPost()">
           🎁 Hoziroq qatnashish →
@@ -3093,9 +3092,10 @@
 
       if (diff <= 0) {
         if (grid) grid.classList.add('hidden');
-        if (arrived) arrived.classList.remove('hidden');
         if (s1Title) s1Title.innerText = 'Yangi 2027-yil muborak!';
-        if (s1Desc) s1Desc.innerText = 'Yangi yil kirib keldi! 10 ta maxsus sovg‘a sizni kutmoqda.';
+        if (s1Desc) s1Desc.innerText = 'Bayram munosabati bilan 10 ta maxsus sovg‘a o‘yini boshlandi — vaqt tugamasidan qatnashib qoling!';
+        const s3Desc = document.getElementById('ny-s3-desc');
+        if (s3Desc) s3Desc.innerText = 'Yangi yil kirib keldi! Vaqt tugamasidan hoziroq 10 ta maxsus sovg‘a o‘yinida qatnashib qoling!';
         if (stripTimer) stripTimer.innerText = '🎉 2027';
         if (stripTitle) stripTitle.innerText = 'Yangi 2027-yil muborak!';
         renderNYGiveawayUI();
