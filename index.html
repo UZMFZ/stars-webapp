@@ -139,7 +139,7 @@
     /* Always-On 60fps 3-Layer Snowfall + Tap Sparkle Canvas */
     #snow-canvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 60;
+      pointer-events: none; z-index: 125;
     }
 
     /* ==================== STICKY TOPBAR + GLISTENING ICICLE GARLAND ==================== */
@@ -201,44 +201,44 @@
     }
     .icon-btn:active, .bal-pill:active, .btn:active, .tile:active, .gift-tile:active { transform: scale(0.97); }
 
-    /* ==================== SNOW-CAPPED & ICICLE-DRIP BUTTONS ==================== */
+    /* ==================== SNOW-CAPPED & NEW YEAR 2027 FESTIVE BUTTONS ==================== */
     .btn {
       position: relative;
-      width: 100%; height: 47px; border-radius: 14px; border: none;
+      width: 100%; height: 48px; border-radius: 15px; border: none;
       font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      transition: transform 0.12s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.16s ease, filter 0.16s ease;
     }
     .btn:disabled { opacity: 0.58; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
       color: #ffffff;
-      border: 1px solid rgba(224, 242, 254, 0.36);
-      box-shadow: 0 8px 20px -5px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(254, 243, 199, 0.34);
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.52), 0 0 0 1px rgba(251, 191, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.48);
     }
     .btn-gold {
-      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
-      color: #0f172a;
-      border: 1px solid rgba(254, 243, 199, 0.55);
-      box-shadow: 0 8px 20px -5px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.60);
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #d97706 100%);
+      color: #0b1324;
+      border: 1px solid rgba(255, 251, 235, 0.72);
+      box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.70);
     }
     .btn-emerald {
-      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      background: linear-gradient(135deg, #34d399 0%, #059669 62%, #047857 100%);
       color: #ffffff;
-      border: 1px solid rgba(209, 250, 229, 0.40);
-      box-shadow: 0 8px 20px -5px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(209, 250, 229, 0.45);
+      box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.46);
     }
     .btn-rose {
-      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 56%, #be123c 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 228, 230, 0.36);
-      box-shadow: 0 8px 20px -5px rgba(225, 29, 72, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+      border: 1px solid rgba(254, 243, 199, 0.36);
+      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.42);
     }
     .btn-soft {
       background: var(--surface-2); color: var(--text);
       border: 1.5px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .btn-danger {
       background: var(--red-soft); color: var(--red);
@@ -947,85 +947,225 @@
     }
     .dep-ok-kv .kv { padding: 10px 0; font-size: 13px; }
 
-    /* ==================== 3-SECOND PERSONALIZED WINTER SPLASH (NO PROGRESS BAR) ==================== */
+    /* ==================== NEW YEAR 2027 3-STEP INTRO & FESTIVE POLISH ==================== */
+    .ny-year-badge {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 1.5px 6px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.03em;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      color: var(--gold); flex-shrink: 0;
+    }
+    html:not(.dark) .ny-year-badge {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e; border-color: rgba(217, 119, 6, 0.42);
+    }
+    .icon-btn.music-on {
+      border-color: rgba(251, 191, 36, 0.58);
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.12));
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+    }
+    .ny-shop-strip {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 13px; border-radius: 16px; margin-bottom: 11px;
+      background:
+        radial-gradient(ellipse 80% 120% at 10% 0%, rgba(251, 191, 36, 0.22), transparent 62%),
+        linear-gradient(135deg, rgba(15, 31, 58, 0.90) 0%, rgba(25, 42, 74, 0.86) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      box-shadow: 0 10px 24px -10px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(254, 243, 199, 0.20);
+      cursor: pointer;
+    }
+    html:not(.dark) .ny-shop-strip {
+      background: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(232, 245, 255, 0.95) 100%);
+      border-color: rgba(245, 158, 11, 0.44);
+      box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.20), inset 0 1px 0 #ffffff;
+    }
+    .ny-shop-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ny-shop-ic {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.40);
+    }
+    .ny-shop-title { font-size: 12.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .ny-shop-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .ny-shop-pill {
+      flex-shrink: 0; padding: 6px 10px; border-radius: 11px;
+      font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #0b1324; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.34);
+    }
+
     #splash-screen {
       position: fixed; inset: 0; z-index: 120;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+      text-align: center; overflow: hidden;
       background:
-        radial-gradient(ellipse 90% 50% at 50% 28%, rgba(56, 189, 248, 0.20) 0%, transparent 62%),
-        radial-gradient(circle at 50% 42%, #0f2442 0%, #071326 56%, #040a14 100%);
-      transition: opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
-      animation: swFailsafe 3.8s ease-out forwards;
+        radial-gradient(ellipse 95% 46% at 50% 10%, rgba(251, 191, 36, 0.22) 0%, transparent 62%),
+        radial-gradient(ellipse 85% 48% at 50% 34%, rgba(56, 189, 248, 0.18) 0%, transparent 64%),
+        linear-gradient(180deg, #07152c 0%, #091830 52%, #040b18 100%);
+      transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1), transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
     }
     html:not(.dark) #splash-screen {
       background:
-        radial-gradient(ellipse 95% 52% at 50% 24%, rgba(125, 211, 252, 0.46) 0%, transparent 64%),
-        radial-gradient(circle at 50% 44%, #f7fbff 0%, #e2f1fd 58%, #cfe6fb 100%);
+        radial-gradient(ellipse 95% 48% at 50% 10%, rgba(253, 224, 71, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 90% 48% at 50% 38%, rgba(125, 211, 252, 0.44) 0%, transparent 65%),
+        linear-gradient(180deg, #f4faff 0%, #dceefb 55%, #c7e3fa 100%);
     }
     #splash-screen.sahiy-exit {
-      opacity: 0 !important; transform: translateY(-10px) scale(1.02); pointer-events: none;
+      opacity: 0 !important; transform: translateY(-12px) scale(1.02); pointer-events: none;
     }
-    @keyframes swFailsafe {
-      0%, 88% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; pointer-events: none; visibility: hidden; }
+    .ny-top-bar {
+      width: 100%; max-width: 420px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 3;
     }
-    .sw-glow {
-      position: absolute; width: 270px; height: 270px; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.26) 0%, rgba(251, 191, 36, 0.14) 46%, transparent 72%);
-      filter: blur(28px); opacity: 0; transform: scale(0.7);
-      animation: swGlowIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+    .ny-top-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+      color: #fde68a; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.38);
+      backdrop-filter: blur(10px);
     }
-    @keyframes swGlowIn { to { opacity: 0.9; transform: scale(1); } }
-    .sw-avatar-wrap {
-      position: relative; width: 88px; height: 88px; border-radius: 50%; padding: 3px; margin-bottom: 22px;
-      background: linear-gradient(145deg, #ffffff, rgba(125, 211, 252, 0.95), rgba(251, 191, 36, 0.85), rgba(56, 189, 248, 0.90));
-      box-shadow: 0 14px 38px rgba(2, 10, 26, 0.52), 0 0 36px rgba(56, 189, 248, 0.34);
-      opacity: 0; transform: translateY(16px) scale(0.86);
-      animation: swRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+    html:not(.dark) .ny-top-tag {
+      color: #92400e; background: rgba(255, 251, 235, 0.88); border-color: rgba(217, 119, 6, 0.40);
     }
-    .sw-avatar-wrap::before {
-      content: ""; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
-      border: 1.5px solid rgba(186, 230, 253, 0.42);
-      box-shadow: 0 0 22px rgba(125, 211, 252, 0.25);
-      animation: swFrostHalo 2.6s ease-in-out infinite;
+    .ny-sound-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      color: #f0f9ff; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(186, 230, 253, 0.28);
+      backdrop-filter: blur(10px);
+    }
+    html:not(.dark) .ny-sound-pill {
+      color: #0b1f36; background: rgba(255, 255, 255, 0.82); border-color: rgba(14, 165, 233, 0.36);
+    }
+    .ny-sound-pill.on {
+      border-color: rgba(251, 191, 36, 0.56); color: #fde68a; background: rgba(251, 191, 36, 0.15);
+    }
+    html:not(.dark) .ny-sound-pill.on {
+      color: #92400e; background: rgba(254, 243, 199, 0.92);
+    }
+    .ny-stage {
+      width: 100%; max-width: 400px; margin: auto; position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .ny-slide {
+      width: 100%; display: none; flex-direction: column; align-items: center;
+      animation: nySlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .ny-slide.active { display: flex; }
+    @keyframes nySlideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ny-orb {
+      position: relative; width: 92px; height: 92px; border-radius: 28px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 44px;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(56, 189, 248, 0.18));
+      border: 1.5px solid rgba(253, 224, 71, 0.50);
+      box-shadow: 0 18px 42px -8px rgba(2, 10, 26, 0.62), 0 0 36px rgba(251, 191, 36, 0.26);
+    }
+    .ny-orb.avatar { border-radius: 50%; padding: 3px; }
+    .ny-orb.gift {
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(251, 191, 36, 0.24));
+      border-color: rgba(251, 113, 133, 0.54);
+      box-shadow: 0 18px 42px -8px rgba(225, 29, 72, 0.36), 0 0 36px rgba(251, 191, 36, 0.24);
+    }
+    .ny-orb.sparkle {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.24), rgba(251, 191, 36, 0.26));
+      border-color: rgba(253, 224, 71, 0.58);
+      box-shadow: 0 18px 42px -8px rgba(5, 150, 105, 0.34), 0 0 36px rgba(251, 191, 36, 0.28);
+    }
+    .ny-orb::before {
+      content: ""; position: absolute; inset: -9px; border-radius: inherit; pointer-events: none;
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      animation: swFrostHalo 2.8s ease-in-out infinite;
     }
     @keyframes swFrostHalo {
-      0%, 100% { transform: scale(0.96); opacity: 0.45; }
+      0%, 100% { transform: scale(0.96); opacity: 0.42; }
       50% { transform: scale(1.06); opacity: 0.92; }
     }
     .sw-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-    .sw-salute {
-      font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: rgba(186, 230, 253, 0.86);
-      opacity: 0; transform: translateY(12px); animation: swRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+    .ny-kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #fde68a; margin-bottom: 6px;
     }
-    html:not(.dark) .sw-salute { color: #2b5984; }
-    .sw-name {
-      margin: 6px 0 0; font-size: clamp(26px, 7.2vw, 34px); font-weight: 800; line-height: 1.18;
-      max-width: 88vw; word-break: break-word;
-      background: linear-gradient(180deg, #ffffff 18%, #bae6fd 62%, #fde68a 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      opacity: 0; transform: translateY(16px); animation: swRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.60s forwards;
-    }
-    html:not(.dark) .sw-name {
-      background: linear-gradient(135deg, #0c2340 15%, #0369a1 68%, #b45309 100%);
+    html:not(.dark) .ny-kicker { color: #b45309; }
+    .ny-title {
+      margin: 0; font-size: clamp(24px, 6.8vw, 30px); font-weight: 800; line-height: 1.18;
+      letter-spacing: -0.02em; max-width: 340px;
+      background: linear-gradient(180deg, #ffffff 22%, #fde68a 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .sw-welcome {
-      margin: 12px 0 0; font-size: 15px; font-weight: 600; color: rgba(240, 249, 255, 0.92);
-      opacity: 0; transform: translateY(12px); animation: swRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards;
+    html:not(.dark) .ny-title {
+      background: linear-gradient(135deg, #0b1f36 15%, #0369a1 65%, #b45309 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    html:not(.dark) .sw-welcome { color: #0f2238; }
-    .sw-sub {
-      margin-top: 18px; display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
-      color: rgba(224, 242, 254, 0.88); background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(186, 230, 253, 0.24);
-      opacity: 0; transform: translateY(10px); animation: swRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
+    .ny-desc {
+      margin: 11px 0 0; font-size: 14px; font-weight: 500; line-height: 1.5; max-width: 330px;
+      color: rgba(224, 242, 254, 0.86);
     }
-    html:not(.dark) .sw-sub {
-      color: #075985; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(125, 211, 252, 0.68);
+    html:not(.dark) .ny-desc { color: #335574; }
+    .ny-timer-grid {
+      width: 100%; max-width: 330px; margin: 22px 0 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
     }
-    @keyframes swRise { to { opacity: 1; transform: translateY(0) scale(1); } }
+    .ny-timer-box {
+      padding: 14px 8px 12px; border-radius: 18px;
+      background: rgba(15, 31, 58, 0.72);
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 243, 199, 0.24);
+      backdrop-filter: blur(14px);
+    }
+    html:not(.dark) .ny-timer-box {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(245, 158, 11, 0.44);
+      box-shadow: 0 10px 24px -10px rgba(10, 62, 114, 0.18), inset 0 1px 0 #ffffff;
+    }
+    .ny-timer-num {
+      font-size: 32px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 25%, #fde68a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    html:not(.dark) .ny-timer-num {
+      background: linear-gradient(180deg, #0b1f36 20%, #b45309 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .ny-timer-lbl {
+      margin-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.80);
+    }
+    html:not(.dark) .ny-timer-lbl { color: #476887; }
+    .ny-arrived-banner {
+      margin: 22px 0 8px; padding: 16px 22px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(225, 29, 72, 0.18));
+      border: 1.5px solid rgba(253, 224, 71, 0.62);
+      font-size: 28px; font-weight: 900; letter-spacing: 0.04em; color: #fde68a;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.28);
+    }
+    html:not(.dark) .ny-arrived-banner { color: #92400e; background: rgba(254, 243, 199, 0.92); }
+    .ny-actions {
+      width: 100%; max-width: 340px; margin-top: 26px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ny-btn-ghost {
+      background: rgba(255, 255, 255, 0.09); color: #f0f9ff;
+      border: 1.5px solid rgba(186, 230, 253, 0.28); backdrop-filter: blur(10px);
+    }
+    html:not(.dark) .ny-btn-ghost {
+      background: rgba(255, 255, 255, 0.84); color: #0b1f36; border-color: rgba(14, 165, 233, 0.36);
+    }
+    .ny-dots {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 16px; position: relative; z-index: 3;
+    }
+    .ny-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0; cursor: pointer;
+      background: rgba(186, 230, 253, 0.34); transition: all 0.24s ease;
+    }
+    html:not(.dark) .ny-dot { background: rgba(14, 165, 233, 0.30); }
+    .ny-dot.active { width: 26px; background: linear-gradient(90deg, #fde68a, #f59e0b); }
 
     /* ===== PROMO BANNER, LIVE USERNAME CHECK, RECENT CHIPS, RECEIPT UPLOAD, SETTINGS ===== */
     .promo-banner {
@@ -1155,17 +1295,73 @@
     </div>
   </div>
 
-  <!-- 3-Second Personalized Winter Greeting Splash (No Progress Bar) -->
-  <div id="splash-screen" onclick="finishWelcomeSplash(true)">
-    <div class="sw-glow"></div>
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-      <div class="sw-avatar-wrap">
-        <img src="./logo.jpg?v=3" alt="Sahiy Stars" class="sw-avatar-img" onerror="this.style.display='none'" />
+  <!-- New Year 2027 3-Step Interactive Entry Intro -->
+  <div id="splash-screen">
+    <div class="ny-top-bar">
+      <span class="ny-top-tag">🎄 2027</span>
+      <button id="ny-intro-sound" class="ny-sound-pill" type="button" onclick="toggleNYMusic(event)">
+        <span id="ny-intro-sound-ic">🎵</span>
+        <span id="ny-intro-sound-txt">Musiqa</span>
+      </button>
+    </div>
+
+    <div class="ny-stage">
+      <!-- Slide 1: Yangi yilgacha jonli taymer -->
+      <div id="ny-slide-1" class="ny-slide active">
+        <div class="ny-orb avatar">
+          <img src="./logo.jpg?v=3" alt="Sahiy Stars" class="sw-avatar-img" onerror="this.style.display='none'" />
+        </div>
+        <div id="splash-salute" class="ny-kicker">Xayrli kech, Aziz mijoz</div>
+        <h1 id="ny-s1-title" class="ny-title">Yangi yilga sanoqli vaqt qoldi</h1>
+        <div id="ny-countdown-grid" class="ny-timer-grid">
+          <div class="ny-timer-box">
+            <div id="ny-cd-h" class="ny-timer-num">00</div>
+            <div class="ny-timer-lbl">Soat</div>
+          </div>
+          <div class="ny-timer-box">
+            <div id="ny-cd-m" class="ny-timer-num">00</div>
+            <div class="ny-timer-lbl">Daqiqa</div>
+          </div>
+          <div class="ny-timer-box">
+            <div id="ny-cd-s" class="ny-timer-num">00</div>
+            <div class="ny-timer-lbl">Soniya</div>
+          </div>
+        </div>
+        <div id="ny-arrived-box" class="ny-arrived-banner hidden">🎉 2027 MUBORAK!</div>
+        <p id="ny-s1-desc" class="ny-desc">Yangi 2027-yil kirib kelishini Sahiy Stars bilan birga bayramona qarshi oling.</p>
+        <div class="ny-actions">
+          <button class="btn btn-gold" type="button" onclick="goNYSlide(2)">Keyingi →</button>
+        </div>
       </div>
-      <div id="splash-salute" class="sw-salute">Assalomu alaykum,</div>
-      <h1 id="splash-greeting-name" class="sw-name">Aziz mijoz</h1>
-      <p class="sw-welcome">Sahiy Stars’ga xush kelibsiz!</p>
-      <div class="sw-sub">❄️ Qishki mavsum &middot; Tez &middot; 24/7 Avtomatik</div>
+
+      <!-- Slide 2: Do'stlar va sevgan insoningizga sovg'a ulashing -->
+      <div id="ny-slide-2" class="ny-slide">
+        <div class="ny-orb gift">🎁</div>
+        <div class="ny-kicker">Bayram sovg‘alari</div>
+        <h1 class="ny-title">Yaqinlaringizga sovg‘a ulashing</h1>
+        <p class="ny-desc">Yangi yil arafasida do‘stlaringiz va sevgan insoningizni Telegram sovg‘alari hamda yulduzlar bilan xursand qiling.</p>
+        <div class="ny-actions">
+          <button class="btn btn-rose" type="button" onclick="enterShopToGifts()">🎁 Sovg‘a qilish</button>
+          <button class="btn ny-btn-ghost" type="button" onclick="goNYSlide(3)">Keyingi →</button>
+        </div>
+      </div>
+
+      <!-- Slide 3: Yangi yil kechasidagi sovg'alar haqida e'lon -->
+      <div id="ny-slide-3" class="ny-slide">
+        <div class="ny-orb sparkle">🎄</div>
+        <div class="ny-kicker">Maxsus bayram e’loni</div>
+        <h1 class="ny-title">Bayram sovg‘alarini yutib oling!</h1>
+        <p class="ny-desc">Yangi yil kirib kelishi bilan botga zudlik bilan kiring — bayram kechasida sizni kutilmagan sovg‘alar va yutuqlar kutmoqda.</p>
+        <div class="ny-actions">
+          <button class="btn btn-gold" type="button" onclick="finishWelcomeSplash(false)">Davom etish →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ny-dots" role="tablist" aria-label="Sahifalar">
+      <button id="ny-dot-1" class="ny-dot active" type="button" onclick="goNYSlide(1)" aria-label="1-sahifa"></button>
+      <button id="ny-dot-2" class="ny-dot" type="button" onclick="goNYSlide(2)" aria-label="2-sahifa"></button>
+      <button id="ny-dot-3" class="ny-dot" type="button" onclick="goNYSlide(3)" aria-label="3-sahifa"></button>
     </div>
   </div>
 
@@ -1177,6 +1373,7 @@
       <div class="brand">
         <img class="brand-logo" src="./logo.jpg?v=3" alt="Sahiy Stars" onerror="this.style.display='none'" />
         <span class="brand-name">Sahiy Stars</span>
+        <span class="ny-year-badge">2027</span>
       </div>
       <div class="top-right">
         <button class="bal-pill" onclick="switchNav('deposit')">
@@ -1184,6 +1381,9 @@
           <span class="bal-plus">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </span>
+        </button>
+        <button id="ny-music-btn" class="icon-btn" onclick="toggleNYMusic(event)" aria-label="Yangi yil musiqasi" title="Yangi yil musiqasi">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </button>
         <button class="icon-btn" onclick="loadUserInfo(true)" aria-label="Yangilash">
           <svg id="ref-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
@@ -1214,6 +1414,18 @@
 
     <!-- ==================== 1. DO'KON (3 TA TOZA BO'LIM: STARS | PREMIUM | GIFT) ==================== -->
     <section id="view-shop">
+      <!-- Ixcham Yangi Yil 2027 Taymer va E'lon Kapsulasi -->
+      <div class="ny-shop-strip" onclick="switchProduct('gift')">
+        <div class="ny-shop-left">
+          <div class="ny-shop-ic">🎄</div>
+          <div style="min-width:0;">
+            <div id="ny-strip-title" class="ny-shop-title">Yangi 2027-yil yaqin!</div>
+            <div id="ny-strip-sub" class="ny-shop-sub">Bayramda kiring — sovg‘alar kutmoqda</div>
+          </div>
+        </div>
+        <span id="ny-strip-timer" class="ny-shop-pill">00:00:00</span>
+      </div>
+
       <div class="seg-3">
         <button id="tab-stars" class="seg-btn active-gold" onclick="switchProduct('stars')">⭐️ Stars</button>
         <button id="tab-premium" class="seg-btn" onclick="switchProduct('premium')">💎 Premium</button>
@@ -2533,34 +2745,300 @@
       raf = requestAnimationFrame(frame);
     }
 
-    /* ==================== 3-SECOND PERSONALIZED SPLASH ==================== */
-    let splashDone = false, splashTimer = null;
+    /* ==================== NEW YEAR 2027 3-STEP INTRO, LIVE COUNTDOWN & SOFT MUSIC ==================== */
+    let splashDone = false, nySlideIdx = 1, nyTimerInt = null;
+    const NY_TARGET_MS = Date.parse('2027-01-01T00:00:00+05:00');
+
+    // Warm, soft, continuous New Year Celesta / Music-Box Engine (Web Audio API — 0 external files, cozy low volume)
+    const NYMusic = (function () {
+      let ctx = null, master = null, filter = null, delay = null, fb = null;
+      let playing = false, mutedByUser = false, stepTimer = null, noteIdx = 0;
+
+      // Note frequencies (warm mid-high celesta register)
+      const F = {
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+      };
+      // Gentle New Year Medley: "We Wish You a Merry Christmas / Happy New Year" + "Jingle Bells" (music-box tempo)
+      // Format: [melodyNote, beats, optionalPadChordArray]
+      const SCORE = [
+        // Part 1: We Wish You a Merry Christmas (cozy waltz)
+        ['G4', 1, ['C3','G3','E4']],
+        ['C5', 1], ['C5', 0.5], ['D5', 0.5], ['C5', 0.5], ['B4', 0.5],
+        ['A4', 1, ['F3','C4','A4']], ['A4', 1], ['A4', 1],
+        ['D5', 1, ['D3','A3','F4']], ['D5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5],
+        ['B4', 1, ['G3','D4','G4']], ['G4', 1], ['G4', 1],
+        ['E5', 1, ['E3','B3','G4']], ['E5', 0.5], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5],
+        ['C5', 1, ['A3','E4','C5']], ['A4', 1], ['G4', 0.5], ['G4', 0.5],
+        ['A4', 1, ['F3','C4','A4']], ['D5', 1, ['G3','D4','B4']], ['B4', 1],
+        ['C5', 2.5, ['C3','G3','E4']], [null, 0.5],
+
+        // Part 2: Jingle Bells (soft dreamy celesta chorus)
+        ['E5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 2],
+        ['E5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 2],
+        ['E5', 1, ['C3','G3','E4']], ['G5', 1], ['C5', 1.5], ['D5', 0.5],
+        ['E5', 3, ['C3','G3','E4']], [null, 1],
+        ['F5', 1, ['F3','C4','A4']], ['F5', 1], ['F5', 1.5], ['F5', 0.5],
+        ['F5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
+        ['E5', 1, ['D3','A3','F4']], ['D5', 1], ['D5', 1], ['E5', 1],
+        ['D5', 2, ['G3','D4','B4']], ['G5', 2],
+        ['E5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 2],
+        ['E5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 2],
+        ['E5', 1, ['C3','G3','E4']], ['G5', 1], ['C5', 1.5], ['D5', 0.5],
+        ['E5', 3, ['C3','G3','E4']], [null, 1],
+        ['F5', 1, ['F3','C4','A4']], ['F5', 1], ['F5', 1.5], ['F5', 0.5],
+        ['F5', 1, ['C3','G3','E4']], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
+        ['G5', 1, ['G3','D4','B4']], ['G5', 1], ['F5', 1], ['D5', 1],
+        ['C5', 3, ['C3','G3','E4']], [null, 1.5],
+      ];
+      const BEAT_MS = 465; // Calm, cozy winter tempo (~129 eighth-feel / gentle music box)
+
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        if (!ctx) {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0.0001;
+          filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1850;
+          filter.Q.value = 0.6;
+          delay = ctx.createDelay(0.6);
+          delay.delayTime.value = 0.30;
+          fb = ctx.createGain();
+          fb.gain.value = 0.24;
+          const wet = ctx.createGain();
+          wet.gain.value = 0.32;
+
+          filter.connect(master);
+          filter.connect(delay);
+          delay.connect(fb);
+          fb.connect(delay);
+          delay.connect(wet);
+          wet.connect(master);
+          master.connect(ctx.destination);
+        }
+        return true;
+      }
+
+      function playBell(freq, durSec) {
+        if (!ctx || !filter) return;
+        const now = ctx.currentTime;
+        // Fundamental soft sine + warm 2nd harmonic celesta shimmer
+        const o1 = ctx.createOscillator();
+        const o2 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        const g2 = ctx.createGain();
+        o1.type = 'sine'; o1.frequency.setValueAtTime(freq, now);
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, now);
+
+        g1.gain.setValueAtTime(0.0001, now);
+        g1.gain.linearRampToValueAtTime(0.28, now + 0.018);
+        g1.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.65, durSec * 1.45));
+
+        g2.gain.setValueAtTime(0.0001, now);
+        g2.gain.linearRampToValueAtTime(0.055, now + 0.012);
+        g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.38);
+
+        o1.connect(g1); g1.connect(filter);
+        o2.connect(g2); g2.connect(filter);
+        o1.start(now); o2.start(now);
+        const stopAt = now + Math.max(0.85, durSec * 1.6);
+        o1.stop(stopAt); o2.stop(stopAt);
+      }
+
+      function playPad(chord) {
+        if (!ctx || !filter || !chord) return;
+        const now = ctx.currentTime;
+        chord.forEach((n) => {
+          const freq = F[n];
+          if (!freq) return;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.048, now + 0.25);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + 2.1);
+          o.connect(g); g.connect(filter);
+          o.start(now); o.stop(now + 2.25);
+        });
+      }
+
+      function tick() {
+        if (!playing || !ctx || ctx.state !== 'running') return;
+        const [note, beats, chord] = SCORE[noteIdx % SCORE.length];
+        noteIdx = (noteIdx + 1) % SCORE.length;
+        const durMs = beats * BEAT_MS;
+        if (chord) playPad(chord);
+        if (note && F[note]) playBell(F[note], durMs / 1000);
+        stepTimer = setTimeout(tick, durMs);
+      }
+
+      function syncIcons() {
+        const on = playing && ctx && ctx.state === 'running';
+        const btn = document.getElementById('ny-music-btn');
+        if (btn) {
+          btn.classList.toggle('music-on', !!on);
+          btn.innerHTML = on
+            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+        }
+        const introBtn = document.getElementById('ny-intro-sound');
+        const introIc = document.getElementById('ny-intro-sound-ic');
+        const introTxt = document.getElementById('ny-intro-sound-txt');
+        if (introBtn) introBtn.classList.toggle('on', !!on);
+        if (introIc) introIc.innerText = on ? '🔊' : '🔇';
+        if (introTxt) introTxt.innerText = on ? 'Musiqa yoqiq' : 'Musiqa o‘chiq';
+      }
+
+      async function start(forceUser) {
+        if (mutedByUser && !forceUser) return;
+        if (!ensureAudio()) return;
+        if (forceUser) mutedByUser = false;
+        try {
+          if (ctx.state === 'suspended') await ctx.resume();
+        } catch (e) {}
+        if (ctx.state !== 'running') { syncIcons(); return; }
+        if (!playing) {
+          playing = true;
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+          master.gain.linearRampToValueAtTime(0.18, now + 0.75);
+          tick();
+        }
+        syncIcons();
+      }
+
+      function pause(byUser) {
+        if (byUser) mutedByUser = true;
+        playing = false;
+        if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
+        if (ctx && master) {
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+        }
+        syncIcons();
+      }
+
+      function toggle() {
+        if (playing && ctx && ctx.state === 'running') pause(true);
+        else start(true);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (playing) pause(false);
+        } else if (!mutedByUser) {
+          start(false);
+        }
+      });
+
+      return { start, pause, toggle, syncIcons, isMuted: () => mutedByUser };
+    })();
+
+    function toggleNYMusic(ev) {
+      if (ev) ev.stopPropagation();
+      haptic('light');
+      NYMusic.toggle();
+    }
+
+    function updateNYCountdown() {
+      const diff = NY_TARGET_MS - Date.now();
+      const grid = document.getElementById('ny-countdown-grid');
+      const arrived = document.getElementById('ny-arrived-box');
+      const s1Title = document.getElementById('ny-s1-title');
+      const s1Desc = document.getElementById('ny-s1-desc');
+      const stripTimer = document.getElementById('ny-strip-timer');
+      const stripTitle = document.getElementById('ny-strip-title');
+
+      if (diff <= 0) {
+        if (grid) grid.classList.add('hidden');
+        if (arrived) arrived.classList.remove('hidden');
+        if (s1Title) s1Title.innerText = 'Yangi 2027-yil muborak!';
+        if (s1Desc) s1Desc.innerText = 'Yangi yil kirib keldi! Barcha orzularingiz ushalishini tilaymiz.';
+        if (stripTimer) stripTimer.innerText = '🎉 2027';
+        if (stripTitle) stripTitle.innerText = 'Yangi 2027-yil muborak!';
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      const elH = document.getElementById('ny-cd-h');
+      const elM = document.getElementById('ny-cd-m');
+      const elS = document.getElementById('ny-cd-s');
+      if (elH) elH.innerText = pad(hrs);
+      if (elM) elM.innerText = pad(mins);
+      if (elS) elS.innerText = pad(secs);
+      if (stripTimer) stripTimer.innerText = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function goNYSlide(n) {
+      haptic('light');
+      NYMusic.start(false);
+      nySlideIdx = Math.max(1, Math.min(3, n));
+      for (let i = 1; i <= 3; i++) {
+        const s = document.getElementById(`ny-slide-${i}`);
+        const d = document.getElementById(`ny-dot-${i}`);
+        if (s) s.classList.toggle('active', i === nySlideIdx);
+        if (d) d.classList.toggle('active', i === nySlideIdx);
+      }
+    }
+
+    function enterShopToGifts() {
+      haptic('medium');
+      NYMusic.start(false);
+      finishWelcomeSplash(true);
+      try {
+        switchNav('shop');
+        switchProduct('gift');
+      } catch (e) {}
+    }
+
     function startWelcomeSplash() {
       const hr = new Date().getHours();
-      let salute = 'Assalomu alaykum,';
-      if (hr >= 5 && hr < 12) salute = 'Xayrli tong,';
-      else if (hr >= 12 && hr < 18) salute = 'Xayrli kun,';
-      else if (hr >= 18 && hr < 23) salute = 'Xayrli kech,';
-      const sEl = document.getElementById('splash-salute');
-      if (sEl) sEl.innerText = salute;
-
+      let salute = 'Assalomu alaykum';
+      if (hr >= 5 && hr < 12) salute = 'Xayrli tong';
+      else if (hr >= 12 && hr < 18) salute = 'Xayrli kun';
+      else if (hr >= 18 && hr < 23) salute = 'Xayrli kech';
       const raw = (tg?.initDataUnsafe?.user?.first_name || state.firstName || '').trim();
       const name = raw && raw !== 'Foydalanuvchi' && raw !== 'User' ? raw : 'Aziz mijoz';
-      const nEl = document.getElementById('splash-greeting-name');
-      if (nEl) nEl.innerText = name;
+      const sEl = document.getElementById('splash-salute');
+      if (sEl) sEl.innerText = `${salute}, ${name}`;
 
-      setTimeout(() => { if (!splashDone) haptic('light'); }, 620);
-      splashTimer = setTimeout(() => finishWelcomeSplash(false), 2650); // ~3.1s total with 0.48s fade
+      updateNYCountdown();
+      if (nyTimerInt) clearInterval(nyTimerInt);
+      nyTimerInt = setInterval(updateNYCountdown, 1000);
+
+      // Attempt immediate soft music autoplay + guaranteed seamless start on first touch/click
+      NYMusic.start(false);
+      const unlockAudio = () => {
+        NYMusic.start(false);
+        document.removeEventListener('pointerdown', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('click', unlockAudio);
+      };
+      document.addEventListener('pointerdown', unlockAudio, { passive: true });
+      document.addEventListener('touchstart', unlockAudio, { passive: true });
+      document.addEventListener('click', unlockAudio, { passive: true });
     }
+
     function finishWelcomeSplash(instant) {
       if (splashDone) return;
       splashDone = true;
-      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      haptic('light');
+      NYMusic.start(false);
       const sp = document.getElementById('splash-screen');
       if (sp) {
         if (instant) sp.style.transition = 'opacity 0.22s ease-out, transform 0.22s ease-out';
         sp.classList.add('sahiy-exit');
-        setTimeout(() => { try { sp.remove(); } catch (e) {} }, instant ? 240 : 500);
+        setTimeout(() => { try { sp.remove(); } catch (e) {} }, instant ? 240 : 440);
       }
     }
 
